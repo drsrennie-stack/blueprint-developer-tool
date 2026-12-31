@@ -53,6 +53,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <header class="bar"><div class="in">
   <div class="app"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#8B3A2E"/><path d="M10 12h20M10 20h20M10 28h11M17 12v16" stroke="#fff" stroke-width="1.6" fill="none"/><circle cx="28" cy="28" r="2.6" fill="#D9BC82"/></svg><div><h1>Blueprint</h1><p>Launch Studio by MedMasters</p></div></div>
   <span id="sync" class="sync" role="status"></span>
+  <button type="button" class="pick" id="instbtn" hidden>Install as an app</button>
   <div class="seg" role="group" aria-label="How to work"><button type="button" id="mwalk">Walk-through</button><button type="button" id="mall">Everything on one page</button></div>
   <div class="seg" role="group" aria-label="Appearance"><button type="button" id="tlight">Light</button><button type="button" id="tdark">Dark</button></div>
 </div></header>
@@ -251,6 +252,7 @@ body.walk .cg{margin-top:18px}
 .tl a{display:inline-block;margin:0 16px 6px 0}
 #promptsec textarea{width:100%;min-height:260px;font:inherit;font-size:15px;line-height:1.5;color:var(--ink);background:var(--card);border:1px solid #77777c;border-radius:4px;padding:12px;margin:6px 0 10px}
 #promptsec label{font-weight:600;display:block;margin-top:14px}
+#rvout dt{font-weight:600;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}#rvout dd{margin:0;color:var(--muted)}#rvout h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--accent);margin:18px 0 6px}#rvout ol{margin:0;padding-left:22px}
 #said{margin-left:10px;color:var(--accent);font-weight:500}
 </style>
   <section class="detail" id="promptsec" aria-label="Build prompt">
@@ -268,7 +270,16 @@ body.walk .cg{margin-top:18px}
     <textarea id="cktext" style="min-height:150px"></textarea>
     <button type="button" class="pick" id="ckgo">Rate my words</button><span id="ckmsg" role="status" aria-live="polite" style="margin-left:10px"></span>
     <div class="aibox" id="ckbox" hidden style="margin-top:14px"><span class="ailab">Claude's ratings</span><div class="aitext" id="ckout"></div><ul id="cksrc" style="margin:10px 0 0;padding-left:18px;font-size:15px"></ul></div>
-    <p style="font-size:14px;margin-top:10px">These ratings are a first check, not medical or legal advice. Health claims on a live page still need review by the person responsible for them.</p>
+    <p style="font-size:14px;margin-top:10px" id="ckend">These ratings are a first check, not medical or legal advice. Health claims on a live page still need review by the person responsible for them.</p>
+    <h2 style="margin-top:34px" id="rvh">Review a page I <b>already have</b></h2>
+    <p>Choose one page's HTML file, or the whole site folder. With a folder, Blueprint also reads the stylesheets and lists the other pages, so fonts, colors, phone layout and focus styles are included. Claude reads it against the map for this kind of page, marks each part done, weak or missing, sets your statuses, and lists what to fix first.</p>
+    <label for="rvfile">The page's HTML file</label>
+    <input type="file" id="rvfile" accept=".html,.htm,text/html" style="display:block;margin:6px 0 12px;font:inherit">
+    <label for="rvdir">Or the whole site folder, such as a repo folder on your computer</label>
+    <input type="file" id="rvdir" webkitdirectory multiple style="display:block;margin:6px 0 12px;font:inherit">
+    <button type="button" class="pick" id="rvgo">Review this page</button><span id="rvmsg" role="status" aria-live="polite" style="margin-left:10px"></span>
+    <div id="rvout" style="margin-top:14px"></div>
+    <p style="font-size:14px;margin-top:10px">Blueprint cannot open a web link. For a live page, give the link to Claude in a chat. Only web pages and stylesheets are read from a folder. Photos and other files stay on your computer. The review cannot see the finished look on screen or anything added by scripts.</p>
   </section>
 <style>
 .tbtn{width:34px;height:34px;border-radius:50%;border:1.5px solid #8B3A2E;background:var(--card);color:var(--accent);font-weight:600;font-size:16px;line-height:1;padding:0;flex:none}
@@ -766,7 +777,8 @@ function walk(){
     wb.innerHTML='<h2 class="wh" id="wh" tabindex="-1">What are you building?</h2><p class="wsub">Pick one. You can plan another after this.</p><div class="tiles" id="wt"></div>';
     T.forEach(function(tt,i){var b=document.createElement('button');b.type='button';b.className='tile';b.innerHTML=esc(tt.name)+'<small>'+esc(tt.about)+'</small>';b.setAttribute('aria-pressed',i===S.type);b.onclick=function(){S.type=i;go(2)};$('wt').appendChild(b)});
   }else if(cur.k==='about'){
-    wb.innerHTML='<h2 class="wh" id="wh" tabindex="-1">Tell Claude about this page</h2><p class="wsub">Who is it for, and what do you offer? A few plain sentences. Claude uses this for every recommendation.</p><label for="about2" class="sr">About this page</label><textarea id="about2" class="abt"></textarea><div class="kv"><label for="hl2">Your headline, or the promise in a few words</label><input type="text" id="hl2" autocomplete="off"><label for="ct2">What your main button says</label><input type="text" id="ct2" autocomplete="off"></div><p class="wsub" style="margin-top:14px">The font, button and testimonial samples on the next steps will show these words.</p>';
+    wb.innerHTML='<h2 class="wh" id="wh" tabindex="-1">Tell Claude about this page</h2><p class="wsub">Who is it for, and what do you offer? A few plain sentences. Claude uses this for every recommendation.</p><label for="about2" class="sr">About this page</label><textarea id="about2" class="abt"></textarea><div class="kv"><label for="hl2">Your headline, or the promise in a few words</label><input type="text" id="hl2" autocomplete="off"><label for="ct2">What your main button says</label><input type="text" id="ct2" autocomplete="off"></div><p class="wsub" style="margin-top:14px">The font, button and testimonial samples on the next steps will show these words.</p><p style="text-align:center"><button type="button" class="pick" id="torv">I already have this page. Review it.</button></p>';
+    $('torv').onclick=function(){go(nsteps()-1);var x=$('rvh');if(x&&x.scrollIntoView)x.scrollIntoView();var ff=$('rvfile');if(ff)ff.focus()};
     $('hl2').value=getv(T[S.type],'headline')||'';$('hl2').onchange=function(){setv(T[S.type],'headline',this.value.trim())};
     $('ct2').value=getv(T[S.type],'cta')||'';$('ct2').onchange=function(){setv(T[S.type],'cta',this.value.trim())};
     $('about2').value=getv(T[S.type],'about')||'';$('about2').onchange=function(){setv(T[S.type],'about',this.value.trim())};
@@ -780,7 +792,7 @@ function draw(){
   var w=S.mode==='walk';document.body.classList.toggle('walk',w);$('allview').hidden=w;$('walktop').hidden=!w;$('walknav').hidden=!w;
   $('mwalk').setAttribute('aria-pressed',w);$('mall').setAttribute('aria-pressed',!w);
   if(w)walk();else{$('detail').hidden=false;$('promptsec').hidden=false;$('mk').hidden=false}
-  var t=T[S.type];showCheck();
+  var t=T[S.type];showCheck();showReview();
   [].forEach.call(typesEl.querySelectorAll('button'),function(b,i){b.setAttribute('aria-pressed',i===S.type)});
   var bl=$('bizlist');bl.innerHTML='';BZ.list.forEach(function(n){var b=document.createElement('button');b.type='button';b.className='pick';b.textContent=lab(n);b.setAttribute('aria-pressed',n===S.biz);b.onclick=function(){S.biz=n;saveBiz();draw()};bl.appendChild(b)});
   [].forEach.call(document.querySelectorAll('#views button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-view')===S.view)});
@@ -873,6 +885,73 @@ $('ckgo').onclick=function(){var txt=$('cktext').value.trim(),t=T[S.type],key=bk
 $('tdx').onclick=function(){var d=$('tdlg');if(d.close)d.close();else d.removeAttribute('open')};
 $('tdgo').onclick=teachSend;
 $('tdreset').onclick=function(){if(CH['_all|teach'])delete CH['_all|teach'][teachId];persist('_all');drawTeach()};
+function drawIcon(){var c=document.createElement('canvas');c.width=c.height=256;var x=c.getContext('2d'),r=52;
+  x.fillStyle='#8B3A2E';x.beginPath();x.moveTo(r,0);x.lineTo(256-r,0);x.quadraticCurveTo(256,0,256,r);x.lineTo(256,256-r);x.quadraticCurveTo(256,256,256-r,256);x.lineTo(r,256);x.quadraticCurveTo(0,256,0,256-r);x.lineTo(0,r);x.quadraticCurveTo(0,0,r,0);x.fill();
+  x.strokeStyle='#FFFFFF';x.lineWidth=11;x.lineCap='square';x.beginPath();x.moveTo(64,77);x.lineTo(192,77);x.moveTo(64,128);x.lineTo(192,128);x.moveTo(64,179);x.lineTo(134,179);x.moveTo(109,77);x.lineTo(109,179);x.stroke();
+  x.fillStyle='#D9BC82';x.beginPath();x.arc(179,179,17,0,Math.PI*2);x.fill();return c.toDataURL('image/png')}
+var deskP=(window.claude&&window.claude.use)?window.claude.use('desktop'):Promise.resolve(null);
+deskP.then(function(d){if(!d)return;
+  try{if(d.app&&d.app.dock)d.app.dock.setIcon(drawIcon()).catch(function(){})}catch(e){}
+  if(!d.install)return;var b=$('instbtn');
+  function offer(st){if(st==='opened'||st==='cancelled')return;var open=st==='installed'&&d.install.open&&!d.window;
+    if(open||st==='available'){b.hidden=false;b.textContent=open?'Open the app':'Install as an app';b.onclick=function(){d.install[open?'open':'request']().then(offer,function(){})}}else b.hidden=true}
+  d.install.state().then(offer,function(){})}).catch(function(){});
+function digest(html){var d=new DOMParser().parseFromString(html,'text/html'),q=function(s){return [].slice.call(d.querySelectorAll(s))},tx=function(e){return (e.textContent||'').replace(/\s+/g,' ').trim()};
+  var imgs=q('img'),noalt=imgs.filter(function(i){return !i.hasAttribute('alt')}).length,L=[];
+  L.push('TITLE: '+tx(d.querySelector('title')||{textContent:''}));
+  var md=d.querySelector('meta[name=description]');L.push('META DESCRIPTION: '+(md?md.getAttribute('content'):'none'));
+  L.push('HAS NAV MENU: '+(q('nav').length?'yes, '+q('nav a').length+' links':'no'));
+  L.push('HEADINGS IN ORDER: '+q('h1,h2,h3').slice(0,40).map(function(e){return e.tagName+' '+tx(e).slice(0,90)}).join(' | '));
+  L.push('BUTTONS AND MAIN LINKS: '+q('button,a.btn,a.button,a[class*=btn],a[class*=cta],input[type=submit]').slice(0,30).map(function(e){return tx(e)||e.value||''}).filter(Boolean).join(' | '));
+  L.push('FORMS: '+q('form').length+' form(s). Fields: '+q('input,select,textarea').slice(0,30).map(function(e){return (e.type||e.tagName)+(e.name?' '+e.name:'')+(e.id&&d.querySelector('label[for="'+e.id+'"]')?' (labelled)':' (no label found)')}).join(', '));
+  L.push('IMAGES: '+imgs.length+', missing alt text on '+noalt+'. VIDEO: '+q('video,iframe[src*=youtube],iframe[src*=vimeo]').length);
+  L.push('SKIP LINK: '+(q('a[href^="#"]').some(function(a){return /skip/i.test(tx(a))})?'yes':'no')+'. LANG: '+(d.documentElement.getAttribute('lang')||'none'));
+  q('script,style,svg,noscript').forEach(function(e){e.remove()});
+  L.push('PAGE TEXT: '+tx(d.body||d.documentElement).slice(0,6500));return L.join('\n')}
+function showReview(){var o=$('rvout'),r=getv(T[S.type],'review');o.innerHTML='';if(!r)return;
+  var hd=document.createElement('p');hd.textContent='Reviewed '+r.file+' on '+r.when+'.';o.appendChild(hd);
+  if(r.raw){var b0=document.createElement('div');b0.className='aibox';var t0=document.createElement('div');t0.className='aitext';t0.textContent=r.raw;b0.appendChild(t0);o.appendChild(b0);return}
+  if(r.top&&r.top.length){var h3=document.createElement('h3');h3.textContent='Fix these first';o.appendChild(h3);var ol=document.createElement('ol');r.top.forEach(function(x){var li=document.createElement('li');li.textContent=String(x);ol.appendChild(li)});o.appendChild(ol)}
+  var h4=document.createElement('h3');h4.textContent='Every part, level by level';o.appendChild(h4);var dl=document.createElement('dl');
+  (r.parts||[]).forEach(function(x){var dt=document.createElement('dt');dt.textContent='Level '+x.level+': '+x.name+' ';var tg=document.createElement('span');tg.className='tag';tg.textContent=x.status;dt.appendChild(tg);var dd=document.createElement('dd');dd.textContent=String(x.note||'');dl.appendChild(dt);dl.appendChild(dd)});o.appendChild(dl)}
+function cssFacts(css){var fam={},col={},m,r1=/font-family\s*:\s*([^;}{]+)/g,r2=/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g;
+  while((m=r1.exec(css))){var f1=m[1].split(',')[0].replace(/["']/g,'').trim();if(f1&&f1.indexOf('var(')<0)fam[f1]=(fam[f1]||0)+1}
+  while((m=r2.exec(css))){var c1=m[0].toLowerCase();col[c1]=(col[c1]||0)+1}
+  var top=function(o,n){return Object.keys(o).sort(function(x,y){return o[y]-o[x]}).slice(0,n).join(', ')||'none found'};
+  return 'FONTS IN THE STYLES: '+top(fam,6)+'\nCOLORS USED MOST: '+top(col,10)+'\nADAPTS TO PHONE WIDTH (media queries): '+(/@media[^{]*(max|min)-width/.test(css)?'yes':'no')+'\nKEYBOARD FOCUS STYLES: '+(/:focus/.test(css)?'yes':'no')+'\nREDUCED MOTION RULE: '+(/prefers-reduced-motion/.test(css)?'yes':'no')+'\nHOVER STYLES: '+(/:hover/.test(css)?'yes':'no')}
+function doReview(fname,html,extra,t,key,biz){var msg=$('rvmsg');var dg;try{dg=digest(html)+(extra||'')}catch(e){msg.textContent='That file could not be read as a web page.';$('rvgo').disabled=false;return}
+    var plist=[];t.L.forEach(function(l,i){l[2].forEach(function(n){plist.push('Level '+(i+1)+' ('+l[0]+'): '+n+' = '+D[n])})});
+    var P=['You are reviewing an existing web page against a checklist for a small-business owner who is learning page design.','','Business: '+lab(biz),'Kind of page: '+t.name,'About this page, in her words: '+(getv(t,'about')||'Not provided'),'','CHECKLIST PARTS:',plist.join('\n'),'','Leave out of this kind of page: '+t.out,'','WHAT WAS FOUND IN THE PAGE FILE:',dg,'','For every checklist part, decide: done (clearly present and working), weak (present but falls short), or missing. Judge only from what was found. If the file cannot show it, such as page speed, emails or analytics, use the status "cannot tell".','Return JSON only, no other text, in this shape: {"parts":[{"level":1,"name":"exact part name","status":"done","note":"what you saw, under 20 words"}],"top":["up to five fixes in order of importance, each one plain sentence with the reason"]}','Rules for the notes and fixes: plain everyday language, no em dashes, never invent content that is not in the file.'].join('\n');
+    msg.textContent='Claude is reviewing the page...';
+    sampleP.then(function(s){if(!s){msg.textContent='Claude is not available in this view.';$('rvgo').disabled=false;return}
+      return s(P,{cache:false}).then(function(res){var txt=String(res.text||''),r={file:fname,when:new Date().toLocaleDateString()},js=null;
+        try{js=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastIndexOf('}')+1))}catch(e){}
+        if(js&&js.parts){var MAP={done:2,weak:1,missing:0},pre=(biz==='General'?'':biz+'|')+t.id+'|',n=0;r.parts=[];
+          js.parts.forEach(function(x){var lv=(x.level|0)-1,nm=String(x.name||''),st=String(x.status||'').toLowerCase();if(!t.L[lv]||t.L[lv][2].indexOf(nm)<0)return;
+            r.parts.push({level:lv+1,name:nm,status:st,note:String(x.note||'').replace(/\u2014/g,', ').slice(0,200)});if(st in MAP){ST[pre+lv+'|'+nm]=MAP[st];n++}});
+          r.top=(js.top||[]).slice(0,5).map(function(x){return String(x).replace(/\u2014/g,', ').slice(0,300)});persistS();msg.textContent='Done. '+n+' statuses set.'}
+        else{r.raw=txt.replace(/\u2014/g,', ');msg.textContent='Done. Claude answered in words, so statuses were not set.'}
+        CH[key]=CH[key]||{};CH[key].review=r;persist(biz);$('rvgo').disabled=false;if(bk(T[S.type])===key){showReview();counts()}})
+    }).catch(function(e){var c=e&&e.code;$('rvgo').disabled=false;msg.textContent=c==='not_granted'?'Claude was not allowed for this page.':c==='rate_limited'?'Claude is busy right now. Try again in a minute.':'That did not work. Try again.'})}
+$('rvgo').onclick=function(){var one=$('rvfile').files&&$('rvfile').files[0],many=[].slice.call(($('rvdir').files)||[]),msg=$('rvmsg'),t=T[S.type],key=bk(t),biz=S.biz;
+  if(!one&&!many.length){msg.textContent='Choose a file or a folder first.';return}
+  msg.textContent='Reading...';$('rvgo').disabled=true;
+  var fail=function(){msg.textContent='That could not be read.';$('rvgo').disabled=false};
+  if(many.length){
+    var rel=function(f){return f.webkitRelativePath||f.name},ok=many.filter(function(f){var q=rel(f);return /\.(html?|css)$/i.test(q)&&!/(^|\/)(\.git|node_modules)\//.test(q)&&f.size<1500000}).slice(0,60);
+    var pages=ok.filter(function(f){return /\.html?$/i.test(rel(f))}),sheets=ok.filter(function(f){return /\.css$/i.test(rel(f))});
+    if(!pages.length){msg.textContent='No HTML pages were found in that folder.';$('rvgo').disabled=false;return}
+    var depth=function(f){return rel(f).split('/').length},idx=pages.filter(function(f){return /(^|\/)index\.html?$/i.test(rel(f))}).sort(function(x,y){return depth(x)-depth(y)})[0]||pages.sort(function(x,y){return depth(x)-depth(y)})[0];
+    Promise.all(ok.map(function(f){return f.text().then(function(x){return {p:rel(f),x:x}})})).then(function(all){
+      var main=all.filter(function(o){return o.p===rel(idx)})[0],css=all.filter(function(o){return /\.css$/i.test(o.p)}).map(function(o){return o.x}).join('\n');
+      all.forEach(function(o){if(/\.html?$/i.test(o.p)){var st=o.x.match(/<style[^>]*>[\s\S]*?<\/style>/gi);if(st)css+='\n'+st.join('\n')}});
+      var others=all.filter(function(o){return /\.html?$/i.test(o.p)&&o!==main}).slice(0,30).map(function(o){var ti=(o.x.match(/<title[^>]*>([\s\S]*?)<\/title>/i)||[])[1]||'',h1=(o.x.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)||[])[1]||'';return o.p+' | title: '+ti.replace(/\s+/g,' ').trim().slice(0,70)+' | h1: '+h1.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim().slice(0,70)});
+      var gf=(main.x.match(/fonts\.googleapis\.com\/css2?\?[^"']+/g)||[]).join(' ').match(/family=([^&:"']+)/g)||[];
+      var extra='\n\nWHOLE SITE FOLDER: '+pages.length+' page(s), '+sheets.length+' stylesheet(s). Main page reviewed: '+main.p+'\nGOOGLE FONTS LOADED: '+(gf.map(function(x){return decodeURIComponent(x.slice(7)).replace(/\+/g,' ')}).join(', ')||'none')+'\n'+cssFacts(css)+(others.length?'\nOTHER PAGES IN THE SITE:\n'+others.join('\n'):'');
+      doReview(main.p+' and '+(ok.length-1)+' other file(s)',main.x,extra,t,key,biz)},fail);
+  }else{
+    if(one.size>3000000){msg.textContent='That file is too large to read here.';$('rvgo').disabled=false;return}
+    one.text().then(function(x){var st=(x.match(/<style[^>]*>[\s\S]*?<\/style>/gi)||[]).join('\n');doReview(one.name,x,st?'\n\n'+cssFacts(st):'',t,key,biz)},fail)}};
 $('addbiz').onclick=function(){var v=$('newbiz').value.replace(/[<>|]/g,'').trim();if(!v)return;if(BZ.list.indexOf(v)<0)BZ.list.push(v);S.biz=v;$('newbiz').value='';saveBiz();draw()};
 $('mk').onclick=function(){$('pw').hidden=false;$('pbox').value=prompt();$('pbox').focus()};
 $('cp').onclick=function(){var b=$('pbox'),s=$('said');b.value=prompt();var ok=function(){s.textContent='Copied.'},no=function(){b.focus();b.select();s.textContent='Selected. Press Ctrl or Command and C to copy.'};try{navigator.clipboard.writeText(b.value).then(ok,no)}catch(x){no()}};
