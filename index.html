@@ -99,11 +99,29 @@ body.walk .cg{margin-top:18px}
 .aimsg{display:block;font-size:15px;color:var(--accent);margin-top:6px;white-space:pre-wrap}
 .ai button:disabled{opacity:.55;cursor:default}
 .stn{font-size:15px;margin:10px 0 0!important}
+.kv{margin-top:12px}.kv label{display:block;font-size:15px;font-weight:500;margin:10px 0 6px;color:var(--ink)}.kv input{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #77777c;border-radius:4px;background:var(--card);color:var(--ink)}
 .ab{margin:10px 0 4px}.ab label,.aisay label{color:var(--ink)}.ab label{display:block;font-size:15px;font-weight:500;margin-bottom:6px}
 .ab textarea,.abt{width:100%;min-height:84px;font:inherit;font-size:16px;padding:10px;border:1px solid #77777c;border-radius:4px;background:var(--card);color:var(--ink)}
 .abt{min-height:160px}
 .sr{position:absolute;left:-9999px}
 .nt{margin-top:12px}.nt label{display:block;font-size:15px;margin-bottom:6px}.nt textarea{width:100%;min-height:64px;font:inherit;font-size:16px;padding:10px;border:1px solid #77777c;border-radius:4px;background:var(--card);color:var(--ink)}
+.ev{margin:-6px 0 14px!important;font-size:14px;max-width:70ch}.ev b{font-weight:600;color:var(--ink)}
+.why{margin:0 0 14px!important;color:var(--ink)!important;font-size:16px;max-width:70ch}.why b{font-weight:600;color:var(--accent)}
+.tx{display:block;width:176px;min-height:64px;padding:9px;margin-bottom:8px;border:1px solid #D8D6D2;background:#fff;color:#1B1B1D;font-size:12px;line-height:1.35;border-radius:4px}
+.tx span{display:block}.tq{margin:4px 0 2px}.tn{color:#55555A;font-size:11px}
+.tb{display:inline-block!important;background:#8B3A2E;color:#fff;padding:5px 9px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border-radius:3px}
+.tp{font-size:17px;font-weight:600}
+.tba{display:flex!important;gap:6px;margin-bottom:4px}.tba span{flex:1;border:1px solid #D8D6D2;padding:5px;font-size:11px}.tba b{display:block;color:#8B3A2E;font-weight:600}
+.tv{height:52px;background:#1B1B1D;position:relative;margin-bottom:4px}.tv::after{content:"";position:absolute;left:50%;top:50%;margin:-9px 0 0 -6px;border-left:15px solid #D9BC82;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.tm{background:#EDEBE7;border-radius:12px 12px 12px 2px;padding:7px 9px;margin-bottom:4px}
+.ts{color:#8A6A24;font-size:17px;letter-spacing:2px}
+.te{border:1.5px dashed #77777c;padding:14px 6px;text-align:center;color:#55555A}
+.cr{display:flex!important;gap:4px;height:38px}.cr span{flex:1;background:#EDEBE7}.cr .on{flex:2;background:#D9BC82}.cd{text-align:center;color:#55555A;margin-top:2px}
+.st3{display:flex!important;gap:6px}.st3 span{flex:1;font-size:11px}.st3 b{display:block;font-size:19px;font-weight:300;color:#8B3A2E}
+.fq{display:flex!important;justify-content:space-between;border-bottom:1px solid #D8D6D2;padding:4px 0}.fq b{color:#8B3A2E}
+.shp{display:block;background:#D9BC82;border:1px solid #8A6A24;margin-bottom:8px}
+.fl2{font-size:11px;color:#55555A;margin-bottom:3px}.fi2{height:20px;border:1px solid #77777c;border-radius:3px;margin-bottom:6px}
+.aal{display:flex;align-items:center;gap:6px;font-size:15px}.aal input{width:18px;height:18px;accent-color:#8B3A2E}
 .addo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:15px}
 .addo input{font:inherit;font-size:15px;padding:8px 10px;border:1px solid #77777c;border-radius:4px;background:var(--card);color:var(--ink);width:240px}
 .qa{margin-top:26px}.qb{margin-bottom:8px}
@@ -207,7 +225,9 @@ body.walk .cg{margin-top:18px}
 .ch{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:4px;padding:12px;cursor:pointer;background:var(--card)}
 .ch:hover{border-color:var(--ink)}
 .ch:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.ch input{margin-top:4px;width:18px;height:18px;accent-color:#8B3A2E;flex:none}
+.ch input{appearance:none;-webkit-appearance:none;margin:4px 0 0;width:19px;height:19px;flex:none;border:1.5px solid #77777c;background:var(--card);border-radius:50%;cursor:pointer}
+.ch input[type=checkbox]{border-radius:3px}
+.ch input:checked{border-color:#8B3A2E;background:#8B3A2E;box-shadow:inset 0 0 0 3px var(--card)}
 .chb{display:block;font-size:15px;min-width:0}
 .fh{display:block;font-size:25px;line-height:1.2;margin-bottom:4px}.fb{display:block;font-size:15px}.fm{display:block;font-size:13px;color:var(--muted);margin-top:6px}
 .sw{display:flex;margin-bottom:8px}.sw span{width:38px;height:38px;border:1px solid var(--line)}
@@ -242,6 +262,13 @@ body.walk .cg{margin-top:18px}
       <textarea id="pbox" readonly></textarea>
       <button type="button" class="pick" id="cp">Copy</button><span id="said" role="status" aria-live="polite"></span>
     </div>
+    <h2 style="margin-top:34px">Check my <b>words</b></h2>
+    <p>Paste the words from a page or ad. Claude gives an AI slop rating with fixes, and an evidence rating for every opinion, factual claim and health claim it finds.</p>
+    <label for="cktext">The words to check</label>
+    <textarea id="cktext" style="min-height:150px"></textarea>
+    <button type="button" class="pick" id="ckgo">Rate my words</button><span id="ckmsg" role="status" aria-live="polite" style="margin-left:10px"></span>
+    <div class="aibox" id="ckbox" hidden style="margin-top:14px"><span class="ailab">Claude's ratings</span><div class="aitext" id="ckout"></div><ul id="cksrc" style="margin:10px 0 0;padding-left:18px;font-size:15px"></ul></div>
+    <p style="font-size:14px;margin-top:10px">These ratings are a first check, not medical or legal advice. Health claims on a live page still need review by the person responsible for them.</p>
   </section>
   <div id="walknav"><button type="button" class="pick" id="wback">Back</button><button type="button" class="pick go2" id="wnext">Next</button></div>
 </main>
@@ -485,41 +512,99 @@ function gallery(t){
   return g+'</div>'}
 function loadFont(n){n=String(n||'').replace(/[^A-Za-z0-9 ]/g,'').trim();if(!n||loaded[n])return n;loaded[n]=1;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+n.replace(/ /g,'+')+'&display=swap';document.head.appendChild(l);return n}
 function ownFonts(t){var c={gfH:getv(t,'gfH'),gfB:getv(t,'gfB'),adobe:getv(t,'adobe')},a=loadFont(c.gfH),b=loadFont(c.gfB);
-  return '<div class="own">'+gallery(t)+'<p>You can also type the exact name of any Google Font and press Tab. Pick "My own Google fonts" above to use it.</p><div class="cc"><label for="gfH">Headline font</label><input type="text" id="gfH" data-tx="gfH" value="'+esc(c.gfH||'')+'" autocomplete="off"><label for="gfB">Body font</label><input type="text" id="gfB" data-tx="gfB" value="'+esc(c.gfB||'')+'" autocomplete="off"></div><p class="ownS" id="ownS"><span class="fh" style="font-family:\''+esc(a)+'\'">A headline in this font</span><span class="fb" style="font-family:\''+esc(b)+'\'">Body text looks like this on the page.</span></p><div class="cc"><label for="adobe">Adobe font name, if you want one</label><input type="text" id="adobe" data-tx="adobe" value="'+esc(c.adobe||'')+'" autocomplete="off"></div><p>Adobe fonts cannot be shown in this page. The name goes into your build prompt.</p></div>'}
+  return real(t,'<div class="own">'+gallery(t)+'<p>You can also type the exact name of any Google Font and press Tab. Pick "My own Google fonts" above to use it.</p><div class="cc"><label for="gfH">Headline font</label><input type="text" id="gfH" data-tx="gfH" value="'+esc(c.gfH||'')+'" autocomplete="off"><label for="gfB">Body font</label><input type="text" id="gfB" data-tx="gfB" value="'+esc(c.gfB||'')+'" autocomplete="off"></div><p class="ownS" id="ownS"><span class="fh" style="font-family:\''+esc(a)+'\'">A headline in this font</span><span class="fb" style="font-family:\''+esc(b)+'\'">Body text looks like this on the page.</span></p><div class="cc"><label for="adobe">Adobe font name, if you want one</label><input type="text" id="adobe" data-tx="adobe" value="'+esc(c.adobe||'')+'" autocomplete="off"></div><p>Adobe fonts cannot be shown in this page. The name goes into your build prompt.</p></div>')}
 function sw(a,b,c){return '<span class="sw"><span style="background:'+a+'"></span><span style="background:'+b+'"></span><span style="background:'+c+'"></span></span>'}
+function tx(inner,label){return '<span class="tx">'+inner+'</span>'+label}
+var Q='<span class="tq">\u201cTheir words go here.\u201d</span><span class="tn">Name, role</span>';
+function shp(w,hh,l){return '<span class="shp" style="width:'+w+'px;height:'+hh+'px"></span>'+l}
+function fld(names,l){return '<span class="tx">'+names.map(function(n){return '<span class="fl2">'+n+'</span><span class="fi2"></span>'}).join('')+'</span>'+l}
 function plain(a){return a.map(function(x){return [x,esc(x)]})}
 function card(c,n){return '<span class="sc '+c+'"><span class="scn">01</span><span class="scp"></span><span class="sct">Card title</span><span class="scb">One short line.</span></span>'+n}
 var G=[
 {id:'source',lv:0,label:'Where do visitors come from?',type:'radio',not:['student','ad'],opts:plain(['A paid ad','A social post or group','An email I send','Search','A link or QR code I hand out','Mixed'])},
 {id:'format',lv:1,label:'Still or video',type:'radio',not:[],only:['ad'],opts:plain(['Still image','Short video','Carousel of stills','A still version and a video version'])},
-{id:'shape',lv:1,label:'Shape',type:'checkbox',not:[],only:['ad'],opts:plain(['Square, 1 to 1','Vertical, 4 to 5','Full vertical, 9 to 16','Wide, 16 to 9'])},
+{id:'shape',lv:1,label:'Shape',type:'checkbox',not:[],only:['ad'],opts:[['Square, 1 to 1',shp(52,52,'Square, 1 to 1')],['Vertical, 4 to 5',shp(48,60,'Vertical, 4 to 5')],['Full vertical, 9 to 16',shp(36,64,'Full vertical, 9 to 16')],['Wide, 16 to 9',shp(80,45,'Wide, 16 to 9')]]},
 {id:'fonts',lv:1,label:'Fonts',type:'radio',not:[],opts:F.map(function(f){var n=f[0]===f[1]?f[0]:f[0]+' with '+f[1];return [n,'<span class="fh" style="font-family:\''+f[0]+'\'">A headline in this font</span><span class="fb" style="font-family:\''+f[1]+'\'">Body text looks like this on the page.</span><span class="fm">'+esc(n)+'. '+esc(f[2])+'.</span>']}).concat([['My own Google fonts','My own Google fonts, typed below'],['An Adobe font','An Adobe font, named below']])},
 {id:'colors',lv:1,label:'Colors',type:'radio',not:[],opts:[['Charcoal, oxblood and gold',sw('#1B1B1D','#8B3A2E','#D9BC82')+'Charcoal, oxblood and gold'],['Navy, brushed gold and terra cotta',sw('#1E3D4C','#B8924A','#C2734D')+'Navy, brushed gold and terra cotta'],['Keep the colors the site already has','Keep the colors the site already has'],['My own colors','My own colors, picked below']]},
 {id:'skin',lv:1,label:'Overall look',type:'radio',not:['student'],opts:[['Light and airy','<span class="sk k1"><span></span><span></span></span>Light and airy'],['Dark and bold','<span class="sk k2"><span></span><span></span></span>Dark and bold'],['Like a magazine','<span class="sk k3"><span></span><span></span></span>Like a magazine'],['Plain and minimal','<span class="sk k4"><span></span><span></span></span>Plain and minimal']]},
 {id:'hero',lv:1,label:'First screen layout',type:'radio',not:['student','ad'],opts:[['Words on the left, photo on the right','<span class="dg"><span class="t"></span><span class="p"></span></span>Words on the left, photo on the right'],['Large photo on top, words underneath','<span class="dg col"><span class="p"></span><span class="t"></span></span>Large photo on top, words underneath'],['Words only, in large type','<span class="dg"><span class="t"></span></span>Words only, in large type']]},
 {id:'cards',lv:2,label:'Card style',type:'radio',not:['ad'],opts:[['Shadow only',card('s1','Shadow only')],['Thin border',card('s2','Thin border')],['Big number',card('s3','Big number')],['Photo on top',card('s4','Photo on top')]]},
-{id:'extras',lv:2,label:'Sections to include',type:'checkbox',not:['ad'],opts:plain(['Photo carousel','Numbered steps','FAQ that opens and closes','Testimonial slot','Short video'])},
+{id:'extras',lv:2,label:'Sections to include',type:'checkbox',not:['ad'],opts:[
+['Photo carousel',tx('<span class="cr"><span></span><span class="on"></span><span></span></span><span class="cd">\u2039 \u2022 \u2022 \u2022 \u203a</span>','Photo carousel')],
+['Numbered steps',tx('<span class="st3"><span><b>01</b>First</span><span><b>02</b>Then</span><span><b>03</b>Last</span></span>','Numbered steps')],
+['FAQ that opens and closes',tx('<span class="fq">A question people ask <b>+</b></span><span class="fq">Another question <b>+</b></span><span class="fq">One more <b>+</b></span>','FAQ that opens and closes')],
+['Testimonial slot',tx(Q,'Testimonial slot')],
+['Short video',tx('<span class="tv"></span>','Short video')]]},
+{id:'testi',lv:2,label:'Testimonial format',type:'checkbox',not:['ad','student'],opts:[
+['Short quote beside the button',tx('<span class="tb">Book my visit</span>'+Q,'Short quote beside the button')],
+['Result quote near the price',tx('<span class="tp">[your price]</span><span class="tq">\u201cI went from [before] to <b>[result]</b>.\u201d</span><span class="tn">Name, role</span>','Result quote near the price')],
+['Before and after story',tx('<span class="tba"><span><b>Before</b>Where they started</span><span><b>After</b>Where they ended</span></span><span class="tn">Name, role</span>','Before and after story')],
+['Video',tx('<span class="tv"></span><span class="tn">Name, role. Under a minute, with captions.</span>','Video')],
+['Screenshot of a real message',tx('<span class="tm">The message exactly as they sent it.</span><span class="tn">Shown unedited, with permission</span>','Screenshot of a real message')],
+['Review rating',tx('<span class="ts">\u2605\u2605\u2605\u2605\u2605</span><span class="tq">[rating] from [number] reviews</span><span class="tn">Pulled from Google or Facebook</span>','Review rating')],
+['No testimonials yet, leave a marked slot',tx('<span class="te">Testimonial slot</span>','No testimonials yet, leave a marked slot')]]},
+{id:'tperm',lv:2,label:'Permission to use testimonials',type:'radio',not:['ad','student'],opts:plain(['Permitted, in writing','In progress','Not permitted'])},
 {id:'button',lv:3,label:'Button style',type:'radio',not:[],opts:[['Solid square','<span class="sb b1">Book my visit</span>Solid square'],['Outline square','<span class="sb b2">Book my visit</span>Outline square'],['Text link with an arrow','<span class="sb b3">Book my visit \u2192</span>Text link with an arrow']]},
 {id:'bshape',lv:3,label:'Button shape',type:'radio',not:[],opts:[['Square corners','<span class="sb b1" style="border-radius:0">Book my visit</span>Square corners'],['Slightly rounded','<span class="sb b1" style="border-radius:6px">Book my visit</span>Slightly rounded'],['Fully rounded','<span class="sb b1" style="border-radius:999px">Book my visit</span>Fully rounded']]},
 {id:'bhover',lv:3,label:'What the button does when the mouse is over it',type:'radio',not:[],opts:[['Gets darker','<span class="sb b1 h1">Hover over me</span>Gets darker'],['Lifts with a shadow','<span class="sb b1 h2">Hover over me</span>Lifts with a shadow'],['Fills in from an outline','<span class="sb b2 h3">Hover over me</span>Fills in from an outline'],['Turns gold','<span class="sb b1 h4">Hover over me</span>Turns gold']]},
-{id:'form',lv:4,label:'What the form asks for',type:'checkbox',not:['ad'],opts:plain(['Email','First name','Last name','Phone number','A message box','No form on this page'])},
+{id:'form',lv:4,label:'What the form asks for',type:'checkbox',not:['ad'],opts:[['Email',fld(['Email'],'Email')],['First name',fld(['First name'],'First name')],['Last name',fld(['Last name'],'Last name')],['Phone number',fld(['Phone'],'Phone number')],['A message box','<span class="tx"><span class="fl2">Message</span><span class="fi2" style="height:34px"></span></span>A message box'],['No form on this page',tx('<span class="te">No form</span>','No form on this page')]]},
 {id:'followup',lv:5,label:'Follow-up',type:'radio',not:['student','ad'],opts:plain(['Emails after they sign up','No follow-up yet'])},
 {id:'level',lv:6,label:'Accessibility target',type:'radio',not:[],opts:plain(['WCAG 2.2 AA','AA, with AAA where achievable'])}
 ];
 G.forEach(function(g){if(BRAND[g.id])BRAND['note_'+g.id]=1});
 function made(t,g){return chosen(t,g).length||(getv(t,'note_'+g.id)||'').length}
+var WHY={
+source:'This decides your headline. When people arrive from one ad, post or email, the page should repeat that promise in the same words. When they arrive from search or from many places, the headline has to explain what you do with no help.',
+format:'A still image is the fastest to make and the easiest to test. Video earns its extra work when people need to see or hear the result. A carousel suits steps or several services. Start with a still, and add video once you know which message works.',
+shape:'Each placement has its own shape. Vertical 4 to 5 fills more of a phone feed than a square. Full vertical 9 to 16 is for stories and reels. Wide 16 to 9 is for YouTube and desktop screens. Make the ad in the shape it will run in, because cropping later cuts off words.',
+fonts:'Fonts set the mood before anyone reads a word. Serif headlines feel established and personal. Sans headlines feel modern and direct. Display fonts are for a few big words only. Use two families at most. The body font matters most, because it has to be easy to read at 16 pixels or larger.',
+colors:'Give each color one job: a dark for text, one accent for buttons and links, and one highlight used sparingly. When the accent shows up almost only on things people can click, the eye learns that it means action. Normal text needs a contrast of at least 4.5 to 1 against its background.',
+skin:'Light pages are the easiest to read when there is a lot of text. Dark pages feel dramatic and suit short pages. Plain and minimal suits course pages.',
+hero:'Words on the left with a photo on the right is the dependable choice when you have a good photo of the person or the result. A large photo on top works when the picture does the selling, such as a space or a finished result. Choose words only when you have no strong photo, because a weak stock photo does more harm than none.',
+cards:'Cards group things that are alike so the eye can compare them. Shadow only feels soft and modern. A thin border is crisp and prints well. Big numbers are for steps that happen in order. Photo on top is for things people choose by looking, such as services or team members. Use one card style on a page.',
+extras:'Every section should answer a question the visitor has. Numbered steps answer how it works. An FAQ answers the reasons not to act. A testimonial slot answers whether you can be trusted. A carousel hides content behind a click and many visitors never move past the first slide, so put the most important item first. Video needs captions.',
+testi:'Match the format to the doubt. A short quote beside the button settles a last worry. A result quote belongs near the price. A before and after story suits a longer sales page. Video helps most where trust is the barrier. A screenshot of a real message looks unedited. A review rating gives quick reassurance on the first screen. Use real ones only, with permission.',
+button:'A solid button is for the one main action. An outline button is for a second, less important action. A text link is for minor actions. When two buttons on one screen look equally strong, visitors hesitate, so keep one solid style per screen.',
+bshape:'Shape is personality, not performance. Pick one and use it everywhere. Size matters more: about 44 pixels tall is comfortable to tap.',
+bhover:'A hover change tells someone using a mouse that the button can be clicked. It never appears on phones, so the button has to look clickable without it. Keep the change quick, about a fifth of a second, check that the hover colors still pass contrast, and give keyboard focus the same change.',
+form:'Each extra field usually lowers how many people finish the form. Ask only for what you will use right away. Email alone is enough for a free download. Add a first name if you will greet them by name, and a phone number only if you will call. A longer form is reasonable when you want fewer, more serious enquiries.',
+followup:'Most people do not act on their first visit. If you have no time to write follow-up emails yet, choose none for now and add them before you pay for ads.',
+tperm:'A reminder before any testimonial goes on a page: get permission in writing to use the person\'s words, name and photo. This matters most for patients and students. Patient testimonials need written consent, and student quotes need the student\'s agreement, with nothing that identifies them unless they say yes. Until permission is in hand, the page keeps a marked empty slot.',
+level:'AA is the level most laws and colleges point to. Treat it as the floor.'
+};
+var EV={
+source:['Well supported','Ad platforms and landing page tests consistently reward a page that matches the ad.'],
+format:['Convention','Common professional practice. Results differ by audience, so test it.'],
+shape:['Convention','Based on how each platform displays posts today. Platforms change their sizes.'],
+fonts:['Mixed','The mood of a font is taste. A readable body size of 16 pixels or more is well supported by readability research.'],
+colors:['Mixed','The 4.5 to 1 contrast figure is a published rule (WCAG 2.2 AA). One job per color is convention.'],
+skin:['Taste','A design opinion. There is no reliable data that one look performs better.'],
+hero:['Convention','Common practice. The point about weak stock photos is a widely shared opinion, not a measured rule.'],
+cards:['Taste','Mostly a design opinion. Using one style per page is convention for consistency.'],
+extras:['Mixed','That few visitors move past the first carousel slide is well supported by usability studies. The rest is convention.'],
+testi:['Convention','Common practice. No format has been shown to win everywhere.'],
+tperm:['Requirement','Consent rules apply to patient and student information. Check the rules that apply to your practice and college.'],
+button:['Well supported','Usability research consistently finds that one clear main action is easier to act on.'],
+bshape:['Mixed','Shape is taste. A tap size of about 44 pixels is a published guideline (Apple, and WCAG AAA).'],
+bhover:['Mixed','A visible focus state is a published rule (WCAG 2.2 AA). The timing is convention.'],
+form:['Well supported','Many form tests show shorter forms are finished more often, with exceptions for high-value enquiries.'],
+followup:['Convention','Common marketing practice. How much it helps depends on the offer.'],
+level:['Requirement','WCAG 2.2 AA is the level named in most accessibility rules.']
+};
 var TL={0:[['Campaign URL Builder, for UTM links','https://ga-dev-tools.google/campaign-url-builder/'],['PageSpeed Insights','https://pagespeed.web.dev/']],1:[['Google Fonts','https://fonts.google.com/']],5:[['Microsoft Clarity, for heatmaps','https://clarity.microsoft.com/']],6:[['WAVE checker','https://wave.webaim.org/'],['PageSpeed Insights, which runs Lighthouse','https://pagespeed.web.dev/'],['WebAIM Contrast Checker','https://webaim.org/resources/contrastchecker/']]};
 function groups(t,i){return G.filter(function(g){return g.lv===i&&g.not.indexOf(t.id)<0&&(!g.only||g.only.indexOf(t.id)>-1)})}
 function chosen(t,g){var v=getv(t,g.id);return g.type==='checkbox'?(typeof v==='string'?[v]:(v||[])):(v||'')}
+function real(t,s){var hl=getv(t,'headline'),ct=getv(t,'cta'),ab=(getv(t,'about')||'').split(/(?<=[.!?])\s/)[0].slice(0,90);
+  if(hl)s=s.split('A headline in this font').join(esc(hl));if(ct)s=s.split('Book my visit').join(esc(ct));if(ab)s=s.split('Body text looks like this on the page.').join(esc(ab));return s}
 function choices(t,i,only){
   var gs=groups(t,i),h='';if(only)gs=gs.filter(function(g){return g.id===only});if(!gs.length)return '';
   h+='<h3 class="ctm">Choices to make</h3>';
   gs.forEach(function(g){var v=chosen(t,g);
-    h+='<fieldset class="cg"><legend>'+esc(g.label)+'</legend><div class="opts">';
-    var ex=((CH[S.biz+'|opts']||{})[g.id]||[]).map(function(x){return [x,esc(x)]});
+    h+='<fieldset class="cg"><legend>'+esc(g.label)+'</legend>'+(WHY[g.id]?'<p class="why"><b>How to choose.</b> '+esc(WHY[g.id])+'</p>'+(EV[g.id]?'<p class="ev"><b>How sure is this: '+EV[g.id][0]+'.</b> '+esc(EV[g.id][1])+'</p>':''):'')+'<div class="opts">';
+    var exl=((CH['_all|opts']||{})[g.id]||[]).concat((CH[S.biz+'|opts']||{})[g.id]||[]),ex=exl.filter(function(x,k){return exl.indexOf(x)===k}).map(function(x){return [x,esc(x)]});
     g.opts.concat(ex).forEach(function(o){var on=g.type==='checkbox'?v.indexOf(o[0])>-1:v===o[0];
-      h+='<label class="ch"><input type="'+g.type+'" name="g_'+g.id+'" data-g="'+g.id+'" value="'+esc(o[0])+'"'+(on?' checked':'')+'><span class="chb">'+o[1]+'</span></label>'});
-    h+='</div><div class="addo"><label for="ao_'+g.id+'">Add your own</label><input type="text" id="ao_'+g.id+'" autocomplete="off"><button type="button" class="pick" data-addo="'+g.id+'">Add</button></div><div class="nt"><label for="nt_'+g.id+'">Or describe what you want in your own words</label><textarea id="nt_'+g.id+'" data-note="'+g.id+'">'+esc(getv(t,'note_'+g.id)||'')+'</textarea></div>';
+      h+='<label class="ch"><input type="'+g.type+'" name="g_'+g.id+'" data-g="'+g.id+'" value="'+esc(o[0])+'"'+(on?' checked':'')+'><span class="chb">'+real(t,o[1])+'</span></label>'});
+    h+='</div><div class="addo"><label for="ao_'+g.id+'">Add your own</label><input type="text" id="ao_'+g.id+'" autocomplete="off"><button type="button" class="pick" data-addo="'+g.id+'">Add</button><label class="aal" for="aa_'+g.id+'"><input type="checkbox" id="aa_'+g.id+'"> Use this for all my businesses</label></div><div class="nt"><label for="nt_'+g.id+'">Or describe what you want in your own words</label><textarea id="nt_'+g.id+'" data-note="'+g.id+'">'+esc(getv(t,'note_'+g.id)||'')+'</textarea></div>';
     if(g.id==='fonts'){F.forEach(function(f){loadFont(f[0]);loadFont(f[1])});h+=ownFonts(t)}
     if(g.id==='colors'){var c=getv(t,'custom')||['#1B1B1D','#8B3A2E','#D9BC82'];
       h+='<div class="cc">'+['Dark','Accent','Highlight'].map(function(n,k){return '<label for="cc'+k+'">'+n+'</label><input type="color" id="cc'+k+'" data-cc="'+k+'" value="'+esc(c[k])+'">'}).join('')+'</div>'}
@@ -531,9 +616,9 @@ var sampleP=(window.claude&&window.claude.use)?window.claude.use('sample'):Promi
 function qaHTML(t,lvl){var qs=(getv(t,'qa')||{})[lvl]||[],h='<div class="qa" data-lvl="'+lvl+'"><h3>Ask Claude about this step</h3>';
   qs.forEach(function(q){h+='<div class="aibox qb"><span class="ailab">You asked</span><div class="aitext">'+esc(q.q)+'</div><span class="ailab" style="margin-top:8px">Claude</span><div class="aitext">'+esc(q.a)+'</div></div>'});
   h+='<div class="aibox qb" id="qlive" hidden><span class="ailab">Claude</span><div class="aitext" id="qlt"></div></div><div class="aisay"><label for="qin">Your question</label><input type="text" id="qin" autocomplete="off"><button type="button" class="pick" data-q="ask">Ask</button><button type="button" class="pick" data-q="pick">Which would you pick for me?</button></div><span class="aimsg" id="qmsg" role="status"></span></div>';return h}
-function askQ(text){var t=T[S.type],lvl=S.lvl,key=bk(t),wg=S.wg,L=['You are advising a small-business owner who builds her own web pages and ads. Answer her question about one step of planning a page.','','Business: '+lab(S.biz),'Kind of page: '+t.name,'About this page, in her words: '+(getv(t,'about')||'Not provided yet'),'Step: level '+(lvl+1)+', '+t.L[lvl][0]+'. '+t.L[lvl][1],'','Choices on this step and what she has picked:'];
+function askQ(text){var t=T[S.type],lvl=S.lvl,key=bk(t),wg=S.wg,L=['You are advising a small-business owner who builds her own web pages and ads. Answer her question about one step of planning a page.','','Business: '+lab(S.biz),'Kind of page: '+t.name,'About this page, in her words: '+(getv(t,'about')||'Not provided yet'),'Her headline or promise: '+(getv(t,'headline')||'Not written yet'),'Her main button label: '+(getv(t,'cta')||'Not written yet'),'Step: level '+(lvl+1)+', '+t.L[lvl][0]+'. '+t.L[lvl][1],'','Choices on this step and what she has picked:'];
   groups(t,lvl).forEach(function(g){if(wg&&g.id!==wg)return;var v=chosen(t,g);if(g.type==='checkbox')v=v.join(', ');L.push('- '+g.label+'. Options: '+g.opts.map(function(o){return o[0]}).join('; ')+'. Picked: '+(v||'nothing yet')+(getv(t,'note_'+g.id)?'. Her own description: '+getv(t,'note_'+g.id):''))});
-  L.push('','Parts that belong at this level: '+(t.L[lvl][2].join(', ')||'none'),'','Her question: '+text,'','Rules: answer directly in plain everyday language, under 110 words. Plain text only, no markdown, no asterisks, no italics, no em dashes. If she asks which option to pick, name one option from the list and give the reason for this specific business. Never invent facts about her business, testimonials, numbers or prices.');
+  L.push('','Parts that belong at this level: '+(t.L[lvl][2].join(', ')||'none'),'','Her question: '+text,'','She is learning to plan pages like a developer and designer, without writing code. Teach as you answer: name the principle behind your answer so she can reuse it.','Rules: answer directly in plain everyday language, under 130 words. Plain text only, no markdown, no asterisks, no italics, no em dashes. If she asks which option to pick, name one option from the list and give the reason for this specific business. Never invent facts about her business, testimonials, numbers or prices.');
   var msg=$('qmsg'),live=$('qlive'),lt=$('qlt');msg.textContent='Thinking...';
   sampleP.then(function(s){if(!s){msg.textContent='Claude is not available in this view. Use the build prompt at the end and ask in a chat.';return}
     live.hidden=false;return s(L.join('\n'),{cache:false,onText:function(x){lt.textContent=x.text}}).then(function(res){
@@ -544,9 +629,9 @@ function recOf(t,lvl,n){return (getv(t,'rec')||{})[lvl+'|'+n]}
 function recHTML(t,lvl,n,j){var r=recOf(t,lvl,n);
   if(!r||!r.text)return '<button type="button" class="pick" data-act="rec">Get Claude\'s recommendation</button><span class="aimsg" role="status"></span>';
   return '<div class="aibox"><span class="ailab">'+(r.ok?'Approved recommendation':'Claude\'s recommendation')+'</span><div class="aitext">'+esc(r.text)+'</div></div><div class="aiact"><button type="button" class="pick" data-act="ok" aria-pressed="'+!!r.ok+'">'+(r.ok?'Approved':'Approve')+'</button><button type="button" class="pick" data-act="rec">Try another</button></div><div class="aisay"><label for="say'+j+'">Discuss it or ask for a change</label><input type="text" id="say'+j+'" autocomplete="off"><button type="button" class="pick" data-act="say">Send</button></div><span class="aimsg" role="status"></span>'}
-function recPrompt(t,lvl,n){var L=['You are advising a small-business owner who builds her own web pages and ads. Give a recommendation for ONE part of ONE page.','','Business: '+lab(S.biz),'Kind of page: '+t.name,'About this page, in her words: '+(getv(t,'about')||'Not provided yet'),'','Her choices so far:'];
+function recPrompt(t,lvl,n){var L=['You are advising a small-business owner who builds her own web pages and ads. Give a recommendation for ONE part of ONE page.','','Business: '+lab(S.biz),'Kind of page: '+t.name,'About this page, in her words: '+(getv(t,'about')||'Not provided yet'),'Her headline or promise: '+(getv(t,'headline')||'Not written yet'),'Her main button label: '+(getv(t,'cta')||'Not written yet'),'','Her choices so far:'];
   t.L.forEach(function(l,i){groups(t,i).forEach(function(g){var v=chosen(t,g);if(g.type==='checkbox')v=v.join(', ');if(v)L.push('- '+g.label+': '+v)})});
-  L.push('','The part: '+n+' (level '+(lvl+1)+', '+t.L[lvl][0]+')','What it means: '+D[n],'How it is built: '+H[n],'','Write: first, one or two sentences of advice for this specific page. Then, if the part involves words, a ready-to-use draft she can paste, labelled Draft. If it is a setup task, give the exact steps.','Rules: plain everyday language. Plain text only, no markdown, no asterisks, no italics, no em dashes. Under 120 words. Never invent testimonials, numbers, credentials, prices, deadlines or guarantees. Where a real fact is needed, leave a slot in square brackets such as [your price]. If you cannot give useful advice without one missing fact, ask one short question.');
+  L.push('','The part: '+n+' (level '+(lvl+1)+', '+t.L[lvl][0]+')','What it means: '+D[n],'How it is built: '+H[n],'','Write: first, one or two sentences of advice for this specific page. Then, if the part involves words, a ready-to-use draft she can paste, labelled Draft. If it is a setup task, give the exact steps.','She is learning to plan pages like a developer and designer, without writing code. Teach as you advise: give the reason in a way she can reuse on her next page.','Rules: plain everyday language. Plain text only, no markdown, no asterisks, no italics, no em dashes. Under 120 words. Never invent testimonials, numbers, credentials, prices, deadlines or guarantees. Where a real fact is needed, leave a slot in square brackets such as [your price]. If you cannot give useful advice without one missing fact, ask one short question.');
   return L.join('\n')}
 function ask(dd,follow){var t=T[S.type],lvl=S.lvl,n=dd.getAttribute('data-p'),j=dd.getAttribute('data-j'),key=bk(t),rk=lvl+'|'+n;
   CH[key]=CH[key]||{};var all=CH[key].rec||{},r=all[rk]||{},thread;
@@ -567,8 +652,10 @@ function prompt(){
     var nt=getv(t,'note_'+g.id);if(nt)v=(v?v+'. ':'')+'In my own words: '+nt;
     L.push('- Level '+(i+1)+', '+g.label+': '+(v||'Not chosen yet, recommend one and say why'))})});
   var ab=getv(t,'about');if(ab)L.splice(4,0,'About this page: '+ab);
+  if(getv(t,'headline'))L.splice(4,0,'Headline or promise: '+getv(t,'headline'));if(getv(t,'cta'))L.splice(4,0,'Main button label: '+getv(t,'cta'));
   var recs=getv(t,'rec')||{},okd=[];Object.keys(recs).forEach(function(k){if(recs[k]&&recs[k].ok)okd.push('- '+k.split('|')[1]+': '+recs[k].text.replace(/\n+/g,' '))});
   if(okd.length){L.push('','Recommendations I approved in Blueprint, use these:');L=L.concat(okd)}
+  var tp=getv(t,'tperm');if(tp&&tp!=='Permitted, in writing')L.push('','Testimonial permission is "'+tp+'". Do not place any testimonial on the page. Leave a marked empty slot.');
   var work=[],rest=[];
   t.L.forEach(function(l,i){l[2].forEach(function(n){var v=ST[skey(t,i,n)]|0;(v?work:rest).push('- Level '+(i+1)+' '+l[0]+': '+n+(v===2?' (done)':v===1?' (in progress)':''))})});
   if(work.length){L.push('','Parts I am working on or have finished:');L=L.concat(work);L.push('','Parts not started yet:');L=L.concat(rest)}
@@ -613,7 +700,9 @@ function walk(){
     wb.innerHTML='<h2 class="wh" id="wh" tabindex="-1">What are you building?</h2><p class="wsub">Pick one. You can plan another after this.</p><div class="tiles" id="wt"></div>';
     T.forEach(function(tt,i){var b=document.createElement('button');b.type='button';b.className='tile';b.innerHTML=esc(tt.name)+'<small>'+esc(tt.about)+'</small>';b.setAttribute('aria-pressed',i===S.type);b.onclick=function(){S.type=i;go(2)};$('wt').appendChild(b)});
   }else if(cur.k==='about'){
-    wb.innerHTML='<h2 class="wh" id="wh" tabindex="-1">Tell Claude about this page</h2><p class="wsub">Who is it for, and what do you offer? A few plain sentences. Claude uses this for every recommendation.</p><label for="about2" class="sr">About this page</label><textarea id="about2" class="abt"></textarea>';
+    wb.innerHTML='<h2 class="wh" id="wh" tabindex="-1">Tell Claude about this page</h2><p class="wsub">Who is it for, and what do you offer? A few plain sentences. Claude uses this for every recommendation.</p><label for="about2" class="sr">About this page</label><textarea id="about2" class="abt"></textarea><div class="kv"><label for="hl2">Your headline, or the promise in a few words</label><input type="text" id="hl2" autocomplete="off"><label for="ct2">What your main button says</label><input type="text" id="ct2" autocomplete="off"></div><p class="wsub" style="margin-top:14px">The font, button and testimonial samples on the next steps will show these words.</p>';
+    $('hl2').value=getv(T[S.type],'headline')||'';$('hl2').onchange=function(){setv(T[S.type],'headline',this.value.trim())};
+    $('ct2').value=getv(T[S.type],'cta')||'';$('ct2').onchange=function(){setv(T[S.type],'cta',this.value.trim())};
     $('about2').value=getv(T[S.type],'about')||'';$('about2').onchange=function(){setv(T[S.type],'about',this.value.trim())};
   }else if(cur.k==='lvl'){S.lvl=cur.lvl;S.wg=cur.g;S.wlast=cur.last;$('detail').hidden=false}
   else{$('promptsec').hidden=false;$('pw').hidden=false;$('mk').hidden=true}
@@ -625,7 +714,7 @@ function draw(){
   var w=S.mode==='walk';document.body.classList.toggle('walk',w);$('allview').hidden=w;$('walktop').hidden=!w;$('walknav').hidden=!w;
   $('mwalk').setAttribute('aria-pressed',w);$('mall').setAttribute('aria-pressed',!w);
   if(w)walk();else{$('detail').hidden=false;$('promptsec').hidden=false;$('mk').hidden=false}
-  var t=T[S.type];
+  var t=T[S.type];showCheck();
   [].forEach.call(typesEl.querySelectorAll('button'),function(b,i){b.setAttribute('aria-pressed',i===S.type)});
   var bl=$('bizlist');bl.innerHTML='';BZ.list.forEach(function(n){var b=document.createElement('button');b.type='button';b.className='pick';b.textContent=lab(n);b.setAttribute('aria-pressed',n===S.biz);b.onclick=function(){S.biz=n;saveBiz();draw()};bl.appendChild(b)});
   [].forEach.call(document.querySelectorAll('#views button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-view')===S.view)});
@@ -644,7 +733,7 @@ function draw(){
   });
   var l=t.L[S.lvl],h='',head='<h2 tabindex="-1" id="lvh">Level '+(S.lvl+1)+': <b>'+esc(l[0])+'</b></h2><p>'+esc(l[1])+'</p>';
   l[2].forEach(function(n,j){var v=ST[skey(t,S.lvl,n)]|0;h+='<dt>'+esc(n)+'</dt><dd>'+esc(D[n])+'</dd><dd class="how"><b>How it is built:</b> '+esc(H[n])+'</dd><dd class="st"><label for="st'+j+'">Status of '+esc(n)+'</label><select id="st'+j+'" data-n="'+esc(n)+'"><option value="0"'+(v===0?' selected':'')+'>Not started</option><option value="1"'+(v===1?' selected':'')+'>In progress</option><option value="2"'+(v===2?' selected':'')+'>Done</option></select></dd><dd class="ai" data-p="'+esc(n)+'" data-j="'+j+'">'+recHTML(t,S.lvl,n,j)+'</dd>'});
-  var parts='<div class="ab"><label for="about">Tell Claude about this page: who it is for and what you offer. It is used for every recommendation.</label><textarea id="about" data-ab="1">'+esc(getv(t,'about')||'')+'</textarea></div><p class="stn">The status on each part is your own checklist. It also goes into the build prompt, so Claude knows what is already done and what still needs building.</p><dl>'+h+'</dl>',ch=choices(t,S.lvl),out='<p class="out"><b>Leave out of this kind of page:</b> '+esc(t.out)+'</p>';
+  var parts='<div class="ab"><label for="about">Tell Claude about this page: who it is for and what you offer. It is used for every recommendation.</label><textarea id="about" data-ab="1">'+esc(getv(t,'about')||'')+'</textarea><div class="kv"><label for="hl1">Your headline, or the promise in a few words</label><input type="text" id="hl1" data-kv="headline" autocomplete="off" value="'+esc(getv(t,'headline')||'')+'"><label for="ct1">What your main button says</label><input type="text" id="ct1" data-kv="cta" autocomplete="off" value="'+esc(getv(t,'cta')||'')+'"></div></div><p class="stn">The status on each part is your own checklist. It also goes into the build prompt, so Claude knows what is already done and what still needs building.</p><dl>'+h+'</dl>',ch=choices(t,S.lvl),out='<p class="out"><b>Leave out of this kind of page:</b> '+esc(t.out)+'</p>';
   if(S.mode==='walk'){var wgl=S.wg?G.filter(function(x){return x.id===S.wg})[0].label:l[0];
     h='<p class="wk">Level '+(S.lvl+1)+': '+esc(l[0])+'</p><h2 tabindex="-1" id="lvh">'+esc(wgl)+'</h2>'+(S.wg?'':'<p>'+esc(l[1])+'</p>')+(S.wg?choices(t,S.lvl,S.wg):'')+qaHTML(t,S.lvl)+(S.wlast?(l[2].length?'<details class="pd"'+(S.wg&&!S.pd?'':' open')+'><summary>Parts at this level, with Claude\'s recommendations ('+l[2].length+')</summary>'+parts+'</details>':'')+tools(S.lvl)+out:'')}
   else h=head+'<h3>Parts at this level</h3>'+parts+ch+qaHTML(t,S.lvl)+tools(S.lvl)+out;
@@ -652,7 +741,7 @@ function draw(){
   counts();
 }
 $('detail').addEventListener('change',function(e){var n=e.target.getAttribute('data-n');if(!n)return;ST[skey(T[S.type],S.lvl,n)]=+e.target.value;persistS();counts()});
-$('detail').addEventListener('change',function(e){var g=e.target.getAttribute('data-g'),c=e.target.getAttribute('data-cc'),tx=e.target.getAttribute('data-tx'),t=T[S.type];if(e.target.getAttribute('data-note')){setv(t,'note_'+e.target.getAttribute('data-note'),e.target.value.trim());counts();return}if(e.target.getAttribute('data-ab')){setv(t,'about',e.target.value.trim());return}if(!g&&c===null&&!tx)return;
+$('detail').addEventListener('change',function(e){var g=e.target.getAttribute('data-g'),c=e.target.getAttribute('data-cc'),tx=e.target.getAttribute('data-tx'),t=T[S.type];if(e.target.getAttribute('data-kv')){setv(t,e.target.getAttribute('data-kv'),e.target.value.trim());return}if(e.target.getAttribute('data-note')){setv(t,'note_'+e.target.getAttribute('data-note'),e.target.value.trim());counts();return}if(e.target.getAttribute('data-ab')){setv(t,'about',e.target.value.trim());return}if(!g&&c===null&&!tx)return;
   if(tx){setv(t,tx,e.target.value.replace(/[^A-Za-z0-9 ]/g,'').trim());
     var s=$('ownS');if(s&&tx!=='adobe'){s.children[0].style.fontFamily="'"+loadFont(getv(t,'gfH'))+"'";s.children[1].style.fontFamily="'"+loadFont(getv(t,'gfB'))+"'"}return}
   if(c!==null){var a=(getv(t,'custom')||['#1B1B1D','#8B3A2E','#D9BC82']).slice();a[+c]=e.target.value;setv(t,'custom',a)}
@@ -661,7 +750,7 @@ $('detail').addEventListener('change',function(e){var g=e.target.getAttribute('d
   counts()});
 $('detail').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button'):null;if(!b)return;var act=b.getAttribute('data-act'),qq=b.getAttribute('data-q'),ao=b.getAttribute('data-addo');
   if(qq){var qv=qq==='pick'?'Which of these options would you pick for this page, and why?':$('qin').value.trim();if(qv)askQ(qv);return}
-  if(ao){var ai=$('ao_'+ao),av=ai.value.replace(/[<>]/g,'').trim();if(!av)return;var ok=S.biz+'|opts';CH[ok]=CH[ok]||{};CH[ok][ao]=(CH[ok][ao]||[]);if(CH[ok][ao].indexOf(av)<0)CH[ok][ao].push(av);
+  if(ao){var ai=$('ao_'+ao),av=ai.value.replace(/[<>]/g,'').trim();if(!av)return;var allb=$('aa_'+ao)&&$('aa_'+ao).checked,ok=(allb?'_all':S.biz)+'|opts';CH[ok]=CH[ok]||{};CH[ok][ao]=(CH[ok][ao]||[]);if(CH[ok][ao].indexOf(av)<0)CH[ok][ao].push(av);if(allb)persist('_all');
     var gg=G.filter(function(x){return x.id===ao})[0],tt2=T[S.type];if(gg.type==='checkbox'){var cv=chosen(tt2,gg).slice();if(cv.indexOf(av)<0)cv.push(av);setv(tt2,ao,cv)}else setv(tt2,ao,av);
     draw();var nf=$('ao_'+ao);if(nf)nf.focus();return}
   if(act){var dd=b.closest('.ai'),tt=T[S.type],kk=bk(tt),rk2=S.lvl+'|'+dd.getAttribute('data-p');
@@ -698,13 +787,23 @@ dbP.then(function(db){if(!db){setSync('Saved on this device only');return}
     if(!docs.length&&snap.metadata&&snap.metadata.fromCache){setSync('Saved on this device only');return}
     var rows=docs.map(function(d){return d.data?d.data():null}).filter(function(x){return x&&x.biz&&x.json});
     rows.forEach(function(x){var loc=(BZ.stamps||{})[x.biz];if(loc&&loc>=x.updated)return;var o;try{o=JSON.parse(x.json)}catch(e){return}
-      applyDoc(x.biz,o);BZ.stamps=BZ.stamps||{};BZ.stamps[x.biz]=x.updated;if(BZ.list.indexOf(x.biz)<0)BZ.list.push(x.biz);delete dirty[x.biz];changed=true});
+      applyDoc(x.biz,o);BZ.stamps=BZ.stamps||{};BZ.stamps[x.biz]=x.updated;if(x.biz!=='_all'&&BZ.list.indexOf(x.biz)<0)BZ.list.push(x.biz);delete dirty[x.biz];changed=true});
     DB=db;dbReady=true;
     if(changed){try{localStorage.setItem(CK,JSON.stringify(CH));localStorage.setItem(SK,JSON.stringify(ST));localStorage.setItem(BK,JSON.stringify(BZ))}catch(e){}
       var ae=document.activeElement,tag=ae&&ae.tagName;if(tag!=='INPUT'&&tag!=='TEXTAREA'&&tag!=='SELECT')draw()}
     Object.keys(BZ.stamps||{}).forEach(function(b){var has=rows.some(function(x){return x.biz===b&&x.updated>=BZ.stamps[b]});if(!has)dirty[b]=1});
     if(Object.keys(dirty).length)pushAll();else setSync('Saved to your Claude account');
   },function(){if(done)return;done=true;clearTimeout(tm);setSync('Saved on this device only')})});
+function showCheck(){var c=getv(T[S.type],'check');$('cktext').value=c&&c.text?c.text:'';$('ckout').textContent=c&&c.out?c.out:'';$('ckbox').hidden=!(c&&c.out);$('cksrc').innerHTML='';
+  ((c&&c.src)||[]).forEach(function(s){if(!/^https:\/\//.test(s.url))return;var li=document.createElement('li'),a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener';a.textContent=s.title||s.url;li.appendChild(a);$('cksrc').appendChild(li)})}
+$('ckgo').onclick=function(){var txt=$('cktext').value.trim(),t=T[S.type],key=bk(t),msg=$('ckmsg');if(!txt){msg.textContent='Paste some words first.';return}
+  var P=['You are reviewing marketing or course page copy for a small-business owner who is also a clinician and educator. Be accurate and direct.','','Business: '+lab(S.biz),'Kind of page: '+t.name,'','Do two things.','','1. AI SLOP RATING. Give a score from 1 (reads like a person wrote it) to 5 (reads machine-made). List up to five exact phrases that make it read machine-made, such as filler, stock framing, choppy fragments, vague praise or empty triads. For each, give a plain rewrite.','','2. EVIDENCE RATINGS. List every opinion, factual claim and health or medical claim in the copy. Label each one: Strong evidence, Moderate evidence, Limited evidence, Opinion, or Cannot verify. For each health or medical claim, say in one line what the label rests on, and flag any claim that promises a result or could mislead a patient. Recommend a safer wording where needed.','','Rules: plain text only, no markdown, no asterisks, no italics, no em dashes. Never invent a study, statistic or citation. If you are not sure, use Cannot verify. Under 380 words.','','THE COPY:',txt].join('\n');
+  msg.textContent='Reading...';$('ckgo').disabled=true;
+  sampleP.then(function(s){if(!s){msg.textContent='Claude is not available in this view.';$('ckgo').disabled=false;return}
+    return Promise.resolve(s.limits?s.limits():{}).then(function(l){$('ckbox').hidden=false;return s(P,{cache:false,webSearch:!!(l&&l.webSearch),onText:function(x){$('ckout').textContent=x.text}})}).then(function(res){
+      CH[key]=CH[key]||{};CH[key].check={text:txt.slice(0,6000),out:String(res.text||'').replace(/\u2014/g,', '),src:(res.sources||[]).slice(0,8).map(function(q){return {url:String(q.url||''),title:String(q.title||'').slice(0,120)}})};persist(key.split('|')[0]);
+      msg.textContent='';$('ckgo').disabled=false;if(bk(T[S.type])===key)showCheck()})
+  }).catch(function(e){var c=e&&e.code;$('ckgo').disabled=false;msg.textContent=c==='not_granted'?'Claude was not allowed for this page.':c==='rate_limited'?'Claude is busy right now. Try again in a minute.':'That did not work. Try again.'})};
 $('addbiz').onclick=function(){var v=$('newbiz').value.replace(/[<>|]/g,'').trim();if(!v)return;if(BZ.list.indexOf(v)<0)BZ.list.push(v);S.biz=v;$('newbiz').value='';saveBiz();draw()};
 $('mk').onclick=function(){$('pw').hidden=false;$('pbox').value=prompt();$('pbox').focus()};
 $('cp').onclick=function(){var b=$('pbox'),s=$('said');b.value=prompt();var ok=function(){s.textContent='Copied.'},no=function(){b.focus();b.select();s.textContent='Selected. Press Ctrl or Command and C to copy.'};try{navigator.clipboard.writeText(b.value).then(ok,no)}catch(x){no()}};
