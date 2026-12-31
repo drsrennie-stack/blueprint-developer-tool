@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blueprint</title>
+<meta name="claude:search" content="Engineering maps for seven kinds of page: entire website, business website page, landing page, sales page, sign-up page, ad or social post, and student course page. Blueprint shows seven levels for each, from how visitors arrive to follow-up and an accessibility check, as a flow chart of boxes and arrows or as a 3D stack of plates you can turn. Work through it one step at a time, starting with which business it is for, or see everything on one page. Light and dark versions. Charcoal, oxblood and gold with light type.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#8B3A2E">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Karla&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1B1B1D;--page:#FAFAF9;--card:#FFFFFF;--accent:#8B3A2E;--gold:#D9BC82;--muted:#55555A;--line:#D8D6D2;--focus:#1B1B1D}
+html{color-scheme:light}html[data-theme=dark]{color-scheme:dark;--ink:#F3F1ED;--page:#141415;--card:#1F1F22;--accent:#E3C690;--muted:#B9B6B0;--line:#3A3A3E;--focus:#E3C690}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:400;line-height:1.55;font-size:17px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--card);padding:8px 12px;z-index:9}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the maps</a>
+
+<style>
+.bar{background:var(--card);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.app{display:flex;align-items:center;gap:12px;margin-right:auto}
+.app svg{width:42px;height:42px;flex:none}
+.app h1{font-size:23px;font-weight:400;margin:0;line-height:1.1}
+.app p{margin:3px 0 0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.sync{font-size:13px;color:var(--muted)}
+.seg{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{border:0;background:var(--card);padding:10px 13px;font-size:14px}
+.seg button[aria-pressed=true]{background:#8B3A2E;color:#fff}
+</style>
+<header class="bar"><div class="in">
+  <div class="app"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#8B3A2E"/><path d="M10 12h20M10 20h20M10 28h11M17 12v16" stroke="#fff" stroke-width="1.6" fill="none"/><circle cx="28" cy="28" r="2.6" fill="#D9BC82"/></svg><div><h1>Blueprint</h1><p>Launch Studio by MedMasters</p></div></div>
+  <span id="sync" class="sync" role="status"></span>
+  <div class="seg" role="group" aria-label="How to work"><button type="button" id="mwalk">Walk-through</button><button type="button" id="mall">Everything on one page</button></div>
+  <div class="seg" role="group" aria-label="Appearance"><button type="button" id="tlight">Light</button><button type="button" id="tdark">Dark</button></div>
+</div></header>
+
+<style>
+main{max-width:1120px;margin:0 auto;padding:22px 20px 60px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.row h2{flex-basis:100%;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--accent);margin:8px 0 2px}
+.pick{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:10px 14px;font-size:15px}
+.pick:hover{border-color:var(--ink)}
+.pick[aria-pressed=true]{background:#8B3A2E;border-color:#8B3A2E;color:#fff}
+.about{color:var(--muted);margin:4px 0 18px;max-width:75ch}
+.about b{color:var(--ink);font-weight:500}
+</style>
+<main id="main">
+<style>
+#walktop{max-width:780px;margin:0 auto}
+.wprog{font-size:14px;color:var(--muted);margin:6px 0 8px}
+.wbar{height:3px;background:var(--line);margin-bottom:30px}.wbar span{display:block;height:3px;background:#8B3A2E;transition:width .25s ease}
+.wh{font-weight:300;font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:0 0 8px;text-align:center}
+.wsub{text-align:center;color:var(--muted);margin:0 0 28px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.tile{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px;font-size:19px;font-weight:300;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tile small{display:block;font-size:14px;color:var(--muted);margin-top:6px;font-weight:400;line-height:1.4}
+.tile:hover{border-color:var(--ink)}.tile[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.wadd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:22px;font-size:15px}
+.wadd input{font:inherit;font-size:15px;padding:10px;border:1px solid #77777c;border-radius:4px;background:var(--card);color:var(--ink);width:240px}
+#walknav{max-width:780px;margin:22px auto 0;display:flex;gap:10px}
+.go2{background:#8B3A2E!important;border-color:#8B3A2E!important;color:#fff!important}
+body.walk main{max-width:820px}
+body.walk #detail{margin-top:0}
+.pd{margin-top:24px}.pd summary{cursor:pointer;font-weight:600;padding:8px 0}
+.wk{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:500;margin:0 0 6px!important}
+.wk2{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:500;margin:26px 0 10px}
+body.walk .cg legend{position:absolute;left:-9999px}body.walk .ctm{display:none}
+body.walk .cg{margin-top:18px}
+.ai{margin-top:8px!important}
+.aibox{border:1px solid var(--line);border-radius:4px;padding:12px;background:var(--page)}
+.ailab{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:6px}
+.aitext{white-space:pre-wrap;color:var(--ink);font-size:16px}
+.aiact,.aisay{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.aisay label{font-size:14px;flex-basis:100%}
+.aisay input{flex:1 1 240px;font:inherit;font-size:15px;padding:9px 10px;border:1px solid #77777c;border-radius:4px;background:var(--card);color:var(--ink)}
+.aimsg{display:block;font-size:15px;color:var(--accent);margin-top:6px;white-space:pre-wrap}
+.ai button:disabled{opacity:.55;cursor:default}
+.stn{font-size:15px;margin:10px 0 0!important}
+.ab{margin:10px 0 4px}.ab label,.aisay label{color:var(--ink)}.ab label{display:block;font-size:15px;font-weight:500;margin-bottom:6px}
+.ab textarea,.abt{width:100%;min-height:84px;font:inherit;font-size:16px;padding:10px;border:1px solid #77777c;border-radius:4px;background:var(--card);color:var(--ink)}
+.abt{min-height:160px}
+.sr{position:absolute;left:-9999px}
+.nt{margin-top:12px}.nt label{display:block;font-size:15px;margin-bottom:6px}.nt textarea{width:100%;min-height:64px;font:inherit;font-size:16px;padding:10px;border:1px solid #77777c;border-radius:4px;background:var(--card);color:var(--ink)}
+.addo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:15px}
+.addo input{font:inherit;font-size:15px;padding:8px 10px;border:1px solid #77777c;border-radius:4px;background:var(--card);color:var(--ink);width:240px}
+.qa{margin-top:26px}.qb{margin-bottom:8px}
+.sk{display:flex;flex-direction:column;gap:5px;width:130px;height:66px;padding:8px;margin-bottom:8px;border:1px solid var(--muted)}
+.sk span:first-child{height:12px;width:70%}.sk span:last-child{flex:1}
+.k1{background:#fff}.k1 span:first-child{background:#1B1B1D}.k1 span:last-child{background:#EFEDE8}
+.k2{background:#1B1B1D}.k2 span:first-child{background:#D9BC82}.k2 span:last-child{background:#3a3a3e}
+.k3{background:#FAFAF9}.k3 span:first-child{background:#8B3A2E;height:20px;width:90%}.k3 span:last-child{background:repeating-linear-gradient(90deg,#c9c6c0 0 28%,transparent 28% 36%)}
+.k4{background:#fff}.k4 span:first-child{background:#1B1B1D;height:6px;width:40%}.k4 span:last-child{background:none;border-top:1px solid #1B1B1D}
+.sb{transition:background .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease}
+.ch:hover .h1{background:#5E241B}.ch:hover .h2{transform:translateY(-3px);box-shadow:0 8px 14px rgba(0,0,0,.25)}.ch:hover .h3{background:#1B1B1D;color:#fff}.ch:hover .h4{background:#D9BC82;color:#1B1B1D}
+[hidden]{display:none!important}
+</style>
+  <section id="walktop" aria-label="Walk-through"><p class="wprog" id="wprog" aria-live="polite"></p><div class="wbar" aria-hidden="true"><span id="wfill" style="width:0"></span></div><div id="wbody"></div></section>
+  <div id="allview">
+<style>
+.addb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex-basis:100%;font-size:15px}
+.addb input{font:inherit;font-size:15px;padding:9px 10px;border:1px solid #77777c;border-radius:4px;background:var(--card);color:var(--ink);width:220px}
+#bizlist{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+  <div class="row" role="group" aria-label="Business"><h2>Business</h2>
+    <div id="bizlist"></div>
+    <div class="addb"><label for="newbiz">Add a business or client</label><input type="text" id="newbiz" autocomplete="off"><button type="button" class="pick" id="addbiz">Add</button></div>
+  </div>
+  <div class="row" id="types" role="group" aria-label="Kind of page"><h2>Kind of page</h2></div>
+  <div class="row" id="views" role="group" aria-label="View"><h2>View</h2>
+    <button type="button" class="pick" data-view="flow" aria-pressed="true">Flow map</button>
+    <button type="button" class="pick" data-view="stack" aria-pressed="false">3D stack</button>
+  </div>
+  <p class="about" id="about"></p>
+
+<style>
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
+.flow .arrow{display:flex;align-items:center;color:var(--accent);font-size:26px;font-weight:300;padding:0 2px}
+.node{flex:1 1 250px;max-width:330px;display:flex}
+.node button{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08);transition:transform .2s ease,box-shadow .2s ease}
+.node button:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(0,0,0,.10)}
+.node button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent),0 8px 16px rgba(0,0,0,.10)}
+.node svg{width:34px;height:34px;stroke:var(--accent);fill:none;stroke-width:1.4;display:block;margin-bottom:8px}
+.lvl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block}
+.ttl{font-size:21px;font-weight:300;display:block;line-height:1.25;margin:2px 0 8px}
+.parts{font-size:14px;color:var(--muted);display:block}
+@media (max-width:640px){.flow{flex-direction:column}.node{max-width:none;flex:none}.flow .arrow{justify-content:center;transform:rotate(90deg);height:22px}}
+</style>
+<style>
+.cnt{display:block;font-size:13px;color:var(--accent);margin-top:6px;font-weight:500}
+.legend .cnt{display:inline;margin:0 0 0 6px}
+#nowwrap{margin:0 0 18px}
+.how{margin-top:4px!important}.how b{color:var(--ink);font-weight:600}
+.st{margin-top:6px!important;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.st label{font-size:14px}
+.st select{font:inherit;font-size:15px;padding:6px 8px;border:1px solid #77777c;border-radius:4px;background:var(--card);color:var(--ink)}
+</style>
+  <div class="row" id="nowwrap"><h2>In progress now</h2><div class="row about" id="now" aria-live="polite" style="margin:0"></div></div>
+  <section id="flowview" aria-label="Flow map"><ol class="flow" id="flow"></ol></section>
+
+<style>
+#stackview{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+@media (max-width:820px){#stackview{grid-template-columns:minmax(0,1fr)}}
+.scene{height:560px;perspective:1500px;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;position:relative;touch-action:none;cursor:grab}
+.stack{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.plate{position:absolute;left:-150px;top:-95px;width:300px;height:190px;background:rgba(27,27,29,.93);border:1px solid #D9BC82;border-radius:4px;color:#F3F1ED;text-align:left;padding:14px 16px;transition:background .2s ease}
+.plate b{display:block;font-weight:300;font-size:46px;line-height:1;color:#D9BC82}
+.plate span{display:block;font-weight:300;font-size:21px;line-height:1.2;margin-top:6px}
+.plate:hover{background:#3a3a3e}
+.plate[aria-pressed=true]{background:#8B3A2E}
+.ctl{font-size:14px;color:var(--muted)}
+.ctl label{display:block;margin:10px 0 2px;color:var(--ink)}
+.ctl input{width:100%;accent-color:#8B3A2E}
+.legend{list-style:none;margin:0 0 10px;padding:0}
+.legend button{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:9px 12px;margin-bottom:6px;font-size:15px}
+.legend button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+</style>
+  <section id="stackview" aria-label="3D stack" hidden>
+    <div class="scene" id="scene"><div class="stack" id="stack"></div></div>
+    <div class="ctl">
+      <ol class="legend" id="legend"></ol>
+      <p>Drag the picture to turn it, or use the sliders. Level 1 is the top plate.</p>
+      <label for="turn">Turn</label><input type="range" id="turn" min="-180" max="180" value="-38">
+      <label for="tilt">Tilt</label><input type="range" id="tilt" min="20" max="85" value="62">
+    </div>
+  </section>
+
+  </div>
+<style>
+.detail{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 16px rgba(0,0,0,.06);border-radius:4px;padding:24px;margin-top:22px}
+.detail h2{font-weight:300;font-size:clamp(22px,3vw,30px);margin:0 0 4px;line-height:1.2}
+.detail h2 b{font-weight:300;color:var(--accent)}
+.detail p{margin:0 0 12px;color:var(--muted)}.detail a{color:var(--accent)}
+.detail dl{margin:0}
+.detail dt{font-weight:600;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.detail dd{margin:0;color:var(--muted);font-size:16px}
+.out{margin-top:16px;font-size:16px}
+.out b{color:var(--ink);font-weight:600}
+</style>
+  <section class="detail" id="detail" aria-label="Selected level"></section>
+<style>
+.detail h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--accent);margin:26px 0 6px}
+.cg{border:0;padding:0;margin:14px 0 0}.cg legend{font-weight:600;padding:0;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.ch{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:4px;padding:12px;cursor:pointer;background:var(--card)}
+.ch:hover{border-color:var(--ink)}
+.ch:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ch input{margin-top:4px;width:18px;height:18px;accent-color:#8B3A2E;flex:none}
+.chb{display:block;font-size:15px;min-width:0}
+.fh{display:block;font-size:25px;line-height:1.2;margin-bottom:4px}.fb{display:block;font-size:15px}.fm{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+.sw{display:flex;margin-bottom:8px}.sw span{width:38px;height:38px;border:1px solid var(--line)}
+.dg{display:flex;gap:5px;width:130px;height:66px;border:1px solid var(--muted);padding:6px;margin-bottom:8px}.dg.col{flex-direction:column}
+.dg .t{flex:1;background:repeating-linear-gradient(var(--muted) 0 3px,transparent 3px 10px)}.dg .p{flex:1.4;background:#D9BC82}
+.sc{display:block;width:150px;padding:12px;margin-bottom:8px;background:#fff;color:#1B1B1D;border-radius:4px}
+.sc .scn,.sc .scp{display:none}.sct{display:block;font-weight:600;font-size:15px}.scb{display:block;font-size:13px;color:#55555A}
+.s1{box-shadow:0 2px 10px rgba(0,0,0,.18)}.s2{border:1px solid #1B1B1D}
+.s3{border-top:1px solid #1B1B1D;border-radius:0}.s3 .scn{display:block;font-size:34px;font-weight:300;color:#8B3A2E;line-height:1}
+.s4{box-shadow:0 2px 10px rgba(0,0,0,.18);padding:0 0 10px}.s4 .scp{display:block;height:44px;background:#D9BC82;margin-bottom:8px}.s4 .sct,.s4 .scb{padding:0 12px}
+.sb{display:block;width:max-content;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;margin-bottom:8px;border-radius:4px}
+.b1{background:#8B3A2E;color:#fff}.b2{border:1px solid var(--ink)}.b3{padding-left:0;text-decoration:underline}
+.cc{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:15px}.cc input{width:48px;height:36px;padding:0;border:1px solid #77777c;background:none}
+.own{margin-top:12px;font-size:15px}.own p{margin:8px 0}.own input[type=text]{font:inherit;padding:7px 9px;border:1px solid #77777c;border-radius:4px;background:var(--card);color:var(--ink);width:190px}.ownS{border:1px solid var(--line);border-radius:4px;padding:12px}
+.galc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:8px 0 14px}
+.ft{border:1px solid var(--line);border-radius:4px;padding:12px;background:var(--card)}
+.ftn{display:block;font-size:25px;line-height:1.2}.fts{display:block;font-size:15px;color:var(--muted);margin:2px 0 8px}
+.ftb{display:flex;gap:6px}.ftb button{font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+.ftb button[aria-pressed=true]{background:#8B3A2E;border-color:#8B3A2E;color:#fff}
+.tl a{display:inline-block;margin:0 16px 6px 0}
+#promptsec textarea{width:100%;min-height:260px;font:inherit;font-size:15px;line-height:1.5;color:var(--ink);background:var(--card);border:1px solid #77777c;border-radius:4px;padding:12px;margin:6px 0 10px}
+#promptsec label{font-weight:600;display:block;margin-top:14px}
+#said{margin-left:10px;color:var(--accent);font-weight:500}
+</style>
+  <section class="detail" id="promptsec" aria-label="Build prompt">
+    <h2>Build <b>prompt</b></h2>
+    <p>When your choices are made, this writes the instructions to paste to Claude. Anything you have not chosen is handed to Claude to recommend.</p>
+    <button type="button" class="pick" id="mk">Write my build prompt</button>
+    <div id="pw" hidden>
+      <label for="pbox">Build prompt</label>
+      <textarea id="pbox" readonly></textarea>
+      <button type="button" class="pick" id="cp">Copy</button><span id="said" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+  <div id="walknav"><button type="button" class="pick" id="wback">Back</button><button type="button" class="pick go2" id="wnext">Next</button></div>
+</main>
+
+<script>
+(function(){
+var D={
+'Message match':'The page repeats the promise from the ad, post or email that sent the visitor, in the same words.',
+'UTM parameters':'Tags on the link that show which ad, post or email sent each visitor.',
+'Page speed':'How fast the page loads. Slow pages lose people before they read anything.',
+'Mobile-first':'Designed for the phone first, then the desktop.',
+'Segmentation':'Different messages for different groups of people.',
+'Retargeting':'Ads shown to people who already visited.',
+'Above the fold':'What shows before any scrolling. The promise and the button belong here.',
+'Value proposition':'One clear line saying what they get and why it is worth it.',
+'Subhead':'The line under the headline that makes it concrete.',
+'Hero shot':'The main image, showing the product or the outcome in use.',
+'Five-second test':'A stranger can say what the page offers after five seconds.',
+'Navigation stays':'A website keeps its menu, because visitors arrive with different goals.',
+'Attention ratio':'One page with one thing to click. No menu and no second offer.',
+'Pattern interrupt':'Something that breaks the expected look, so people stop scrolling.',
+'Visual hierarchy':'Size and contrast set the reading order.',
+'Squeeze page':'A page with one job, which is collecting an email.',
+'Lead magnet':'A free item traded for an email, named plainly with what is inside.',
+'Features vs benefits':'Each feature is followed by what it does for the visitor.',
+'Voice of customer':'The words your clients use, not industry words.',
+'PAS':'Problem, agitate, solve. Name the problem, show what it costs, then give the answer.',
+'Open loop':'Raise a question early and answer it later, so people keep reading.',
+'Social proof':'Evidence that other people chose this. Real numbers only.',
+'Testimonial with specifics':'A real name, a role and one concrete detail.',
+'Authority proof':'Credentials, experience and institutions, stated once and briefly.',
+'Case study':'One before-and-after story, told in a few lines.',
+'Objection handling':'A short FAQ that answers the reasons someone would hold back.',
+'Offer stack':'Everything that is included, listed in one place.',
+'Risk reversal':'A guarantee that moves the risk off the buyer. Only one you will honor.',
+'Scarcity and urgency':'A limit or a deadline, shown once. Only when it is real.',
+'Price anchoring':'Showing the full value before the price.',
+'Primary CTA':'The one main action, worded the same way every time it appears.',
+'First-person CTA copy':'The button says what they get, such as "Get my plan", and never "Submit".',
+'Click trigger':'One line beside the button that settles the last worry.',
+'Directional cue':'An arrow or an eye line that points at the button.',
+'Encapsulation':'A box or contrast area that sets the form apart.',
+'Sticky CTA':'The button stays in view as they scroll a long page.',
+'Microcopy':'The small text on buttons, fields and errors, in plain words.',
+'Form friction':'Every extra field costs sign-ups. Ask only for what you need.',
+'Inline validation':'Errors show as they type, not after they submit.',
+'Guest checkout':'Buying without creating an account first.',
+'Order bump':'A checkbox add-on at checkout. Add it later, once the main offer sells.',
+'Thank-you page':'The page after they act. It confirms and gives one next step.',
+'Welcome sequence':'The first emails after sign-up. They deliver, then teach, then invite.',
+'Nurture sequence':'Emails that teach before they sell.',
+'Cart abandonment':'A follow-up for people who left at checkout.',
+'Conversion rate':'Visitors who act, divided by all visitors.',
+'A/B test':'Two versions with one difference, measured against each other.',
+'Heatmap and scroll depth':'Where people click and how far they read.',
+'Average order value':'What one buyer spends in one purchase.',
+'One clear next step':'Students see one plain instruction for what to do next.',
+'Short phrases':'Tags and bullets in place of paragraphs. Students read very little.',
+'Plain labels':'Each heading says exactly what is under it.',
+'Page roles':'Each page has one job and one main button. The home page sends people to the right page.',
+'Internal links':'Each page links to the next page a visitor would want.',
+'Page titles and descriptions':'The title and short description that show in search results and browser tabs.',
+'Automated check':'A tool scans the page for common accessibility errors. It finds some of the problems, and the rest need a person.',
+'Color contrast':'Text stands out enough from its background to read. WCAG AA asks for 4.5 to 1 for normal text and 3 to 1 for large text.',
+'Keyboard access':'Everything that can be clicked can also be reached and used with the keyboard alone.',
+'Visible focus':'A clear outline shows which item the keyboard is on.',
+'Heading order':'Headings go h1, h2, h3 in order, so a screen reader user can move through the page by its outline.',
+'Alt text':'A short description on every image that carries meaning.',
+'Form labels':'Every field has a visible label that is tied to it.',
+'Link text':'The words of each link say where it goes.',
+'Target size':'Buttons and links are big enough to tap. WCAG 2.2 AA asks for at least 24 by 24 CSS pixels.',
+'Reduced motion':'Animation turns off for people who set their device to reduce motion.',
+'Captions':'Videos have captions, and audio has a transcript.',
+'Opening seconds':'In a video, the opening seconds decide whether people keep watching, so the promise shows right away.',
+'Sound-off design':'People often watch with the sound off, so the message has to work without it.',
+'Cover frame':'The still image that shows before a video plays.'
+};
+var T=[
+{id:'site',name:'Business website page',about:'Home, about or services. People arrive with different goals, so the menu stays and each page gets one main button.',out:'Attention ratio of one link, squeeze page, order bump, invented urgency.',L:[
+ ['How they arrive','Search, a shared link or word of mouth.',['Page speed','Mobile-first']],
+ ['First screen','They decide in seconds whether they are in the right place.',['Above the fold','Value proposition','Hero shot','Five-second test','Navigation stays']],
+ ['The middle','Show what you do and why you can be trusted.',['Features vs benefits','Voice of customer','Authority proof','Testimonial with specifics','Case study']],
+ ['The button','One main action per page.',['Primary CTA','First-person CTA copy','Click trigger','Microcopy']],
+ ['After the click','Make acting easy, then confirm it.',['Form friction','Thank-you page']],
+ ['Follow-up and measuring','Stay in touch and see what is working.',['Welcome sequence','Heatmap and scroll depth','Conversion rate']],
+ ['Accessibility check','Everyone can read and use the page. Run this before it goes live.',['Automated check','Color contrast','Keyboard access','Visible focus','Heading order','Alt text','Form labels','Link text','Target size','Reduced motion']]]},
+{id:'whole',name:'Entire website',about:'All the pages together. This map shows the job of each group of pages and how a visitor moves between them.',out:'Pages with no job, pages that end without a next step, and a different menu on different pages.',L:[
+ ['How they arrive','Search, a shared link or word of mouth. They may land on any page.',['Page titles and descriptions','Page speed','Mobile-first']],
+ ['Home page','Says what you do and sends people to the right page.',['Value proposition','Five-second test','Navigation stays','Page roles']],
+ ['What you do pages','Services and About. Each one explains one thing.',['Features vs benefits','Voice of customer','Authority proof','Internal links']],
+ ['Proof pages','Results, reviews and stories.',['Testimonial with specifics','Case study','Social proof']],
+ ['Action pages','Contact, book or buy.',['Primary CTA','Click trigger','Form friction','Thank-you page']],
+ ['Follow-up and measuring','Stay in touch and see which pages do their job.',['Welcome sequence','Heatmap and scroll depth','Conversion rate']],
+ ['Accessibility check','Everyone can read and use the page. Run this before it goes live.',['Automated check','Color contrast','Keyboard access','Visible focus','Heading order','Alt text','Form labels','Link text','Target size','Reduced motion','Captions']]]},
+{id:'landing',name:'Landing page',about:'One page for one offer. People arrive from one ad, post or email, and there is one thing to click.',out:'Menu, second offers, exit popups, invented proof.',L:[
+ ['How they arrive','One ad, post or email sends them.',['Message match','UTM parameters']],
+ ['First screen','Repeat the promise that brought them.',['Message match','Value proposition','Hero shot','Attention ratio','Above the fold']],
+ ['The middle','Short. Just enough to answer their doubts.',['Features vs benefits','Social proof','Objection handling']],
+ ['The button','Draw the eye to the one action.',['Primary CTA','Click trigger','Directional cue','Encapsulation']],
+ ['After the click','A short form, then a clear confirmation.',['Form friction','Inline validation','Thank-you page']],
+ ['Follow-up and measuring','Follow up, and learn which version works.',['Welcome sequence','Retargeting','A/B test','Conversion rate']],
+ ['Accessibility check','Everyone can read and use the page. Run this before it goes live.',['Automated check','Color contrast','Keyboard access','Visible focus','Heading order','Alt text','Form labels','Link text','Target size','Reduced motion']]]},
+{id:'sales',name:'Sales page',about:'A longer page that ends in a purchase. It carries the whole case for buying.',out:'Decoy pricing, tripwires, invented deadlines. Upsells wait until the main offer sells.',L:[
+ ['How they arrive','Usually an email or ad to people who know you.',['Message match','UTM parameters','Segmentation']],
+ ['First screen','The promise, made concrete.',['Value proposition','Subhead','Hero shot','Attention ratio']],
+ ['The middle','The full case: the problem, the offer, the proof.',['PAS','Offer stack','Case study','Testimonial with specifics','Objection handling','Risk reversal','Scarcity and urgency']],
+ ['The button','The price and the action together.',['Primary CTA','Price anchoring','Click trigger','Sticky CTA']],
+ ['Checkout','Nothing in the way of paying.',['Guest checkout','Form friction','Order bump','Thank-you page']],
+ ['Follow-up and measuring','Recover people who left, and look after buyers.',['Cart abandonment','Nurture sequence','Average order value','Conversion rate']],
+ ['Accessibility check','Everyone can read and use the page. Run this before it goes live.',['Automated check','Color contrast','Keyboard access','Visible focus','Heading order','Alt text','Form labels','Link text','Target size','Reduced motion']]]},
+{id:'signup',name:'Sign-up page for a free item',about:'They trade an email for something useful. The page does that one job.',out:'Long forms, menus, sales copy for a paid offer.',L:[
+ ['How they arrive','A post, an ad or a link you hand out.',['Message match','UTM parameters']],
+ ['First screen','Name the free item and what is inside.',['Lead magnet','Value proposition','Squeeze page','Attention ratio']],
+ ['The middle','Very short. What they will get and who it is from.',['Features vs benefits','Authority proof']],
+ ['The button','Say what they receive.',['First-person CTA copy','Click trigger','Encapsulation']],
+ ['After the click','Email only, then deliver right away.',['Form friction','Inline validation','Thank-you page']],
+ ['Follow-up and measuring','Deliver, teach, then invite.',['Welcome sequence','Nurture sequence','Segmentation','Conversion rate']],
+ ['Accessibility check','Everyone can read and use the page. Run this before it goes live.',['Automated check','Color contrast','Keyboard access','Visible focus','Heading order','Alt text','Form labels','Link text','Target size','Reduced motion']]]},
+{id:'ad',name:'Ad or social post',about:'A still image or a video that sends people to a page. Its promise has to match the page it points to.',out:'Proof sections, forms and checkout. Those belong on the page it lands on.',L:[
+ ['Where it shows','A feed, a group or beside other ads.',['Segmentation','Retargeting']],
+ ['The stop','It has to stop the scroll, as a still image or as a video.',['Pattern interrupt','Hero shot','Opening seconds','Sound-off design','Cover frame']],
+ ['The words','A few lines in their language.',['Voice of customer','PAS','Open loop']],
+ ['The click','One action, with a tagged link.',['Primary CTA','UTM parameters']],
+ ['The page it lands on','The page repeats this promise.',['Message match']],
+ ['Measuring','See which version earns the click.',['A/B test','Conversion rate']],
+ ['Accessibility check','People who use a screen reader or watch without sound still get the message.',['Alt text','Captions','Color contrast','Link text']]]},
+{id:'student',name:'Student course page',about:'Information for a class. It stays plain, because persuasion parts make students feel marketed to.',out:'Every persuasion part: proof, urgency, offers, sales copy and business branding.',L:[
+ ['How they arrive','A link in Canvas or the syllabus.',['Page speed','Mobile-first']],
+ ['First screen','What this page is and what week it belongs to.',['Visual hierarchy','Plain labels']],
+ ['The middle','The content, kept brief.',['Short phrases','Microcopy']],
+ ['What to do','One instruction.',['One clear next step']],
+ ['After the click','Any form asks for very little.',['Form friction','Inline validation']],
+ ['Follow-up','Nothing to add here. Course pages have no marketing follow-up.',[]],
+ ['Accessibility check','Everyone can read and use the page. Run this before it goes live.',['Automated check','Color contrast','Keyboard access','Visible focus','Heading order','Alt text','Form labels','Link text','Target size','Reduced motion','Captions']]]}
+];
+var H={
+'Message match':'Copy the wording of the ad headline into the h1 of the page. Keep the ad text and the page headline in one document so they change together.',
+'UTM parameters':'Add ?utm_source=, utm_medium= and utm_campaign= to the end of the link. Analytics tools read them without extra setup.',
+'Page speed':'Save images as WebP, give every image a width and height, add loading="lazy" to images below the first screen, and test with Lighthouse in Chrome.',
+'Mobile-first':'Write the CSS for a 390px wide screen first, then add min-width media queries for larger screens.',
+'Segmentation':'Tag each contact by what they signed up for, then send by tag.',
+'Retargeting':'Install the ad platform pixel on the page, then build an audience of visitors who did not act.',
+'Above the fold':'Check at 1366 by 768 and at 390 by 844 that the headline and the button show without scrolling.',
+'Value proposition':'One h1 per page, about twelve words or fewer.',
+'Subhead':'One sentence in a p element directly under the h1.',
+'Hero shot':'One image with real alt text. Do not lazy-load it, and add fetchpriority="high" so it loads first.',
+'Five-second test':'Show the page to someone for five seconds, hide it, and ask what it offers.',
+'Navigation stays':'A nav element with a short list of links, the same on every page.',
+'Attention ratio':'Remove the menu and footer links, then count what is left to click. The goal is one destination.',
+'Pattern interrupt':'Change one expected thing, such as the layout, the crop or the first line. Leave the rest familiar.',
+'Visual hierarchy':'One h1, then h2 and h3 in order. The largest type is the most important thing. Squint at the page to check.',
+'Squeeze page':'A headline, three bullets, one form field and one button. No menu.',
+'Lead magnet':'Name it by the result it gives, and show a picture of it.',
+'Features vs benefits':'Write each line as the feature, then "so you can", then the benefit.',
+'Voice of customer':'Collect phrases from emails, reviews and intake forms, and reuse them word for word in headings.',
+'PAS':'Three short sections in that order, each under its own h2.',
+'Open loop':'Ask the question in the first lines and answer it in a later section.',
+'Social proof':'Put one real number near the first button and say where it comes from.',
+'Testimonial with specifics':'A blockquote inside a figure, with the name and role in a figcaption. Get written permission first.',
+'Authority proof':'One line of credentials near the top. The details go on the About page.',
+'Case study':'Three parts: where they started, what was done, where they ended.',
+'Objection handling':'Use details and summary elements for the FAQ. They open and close with the keyboard and need no script.',
+'Offer stack':'A list of each item with what it is for.',
+'Risk reversal':'State the terms in one sentence beside the button and link to the full policy.',
+'Scarcity and urgency':'Show the real date or number as text. A countdown must end at the real deadline.',
+'Price anchoring':'List what is included and its true value before showing the price.',
+'Primary CTA':'Keep one button style for this action only, with the same label everywhere.',
+'First-person CTA copy':'Finish the sentence "I want to" and use the rest as the label.',
+'Click trigger':'Small text directly under or beside the button.',
+'Directional cue':'An arrow, or a photo of a person looking toward the form. Decorative images get an empty alt.',
+'Encapsulation':'Put the form on a contrasting panel with space around it.',
+'Sticky CTA':'A bar with position: sticky at the bottom. Check that it does not cover content or the focused element.',
+'Microcopy':'Write the label, the helper text and the error for each field. The error says how to fix it.',
+'Form friction':'Delete every field you will not use this week.',
+'Inline validation':'Use the built-in input types such as email and tel with required, and tie the error to the field with aria-describedby.',
+'Guest checkout':'Turn off required account creation in the checkout settings, where the platform allows it.',
+'Order bump':'One small related add-on as a checkbox on the checkout form.',
+'Thank-you page':'Give it its own address, so analytics can count each view as a conversion. Offer one next step.',
+'Welcome sequence':'Three to five automated emails that start when the form is submitted.',
+'Nurture sequence':'One useful idea and one link in each email.',
+'Cart abandonment':'An automated email to people who started checkout and did not finish. It depends on the platform.',
+'Conversion rate':'Conversions divided by visitors, times 100. Count thank-you page views as conversions.',
+'A/B test':'Change one thing, split visitors evenly, and wait for enough visitors before deciding.',
+'Heatmap and scroll depth':'Install a tool such as Microsoft Clarity and look at where reading stops.',
+'Average order value':'Revenue divided by the number of orders.',
+'One clear next step':'One button or one bold line at the end of the page.',
+'Short phrases':'Bullets of about ten words or fewer.',
+'Plain labels':'Write each heading as the plain name of what is under it.',
+'Page roles':'List every page with its one job and its one button before building any of them.',
+'Internal links':'End every page with a link or button to the next step, so no page is a dead end.',
+'Page titles and descriptions':'Give each page its own title element and meta description, written for a person searching.',
+'Automated check':'Run WAVE and Lighthouse on the finished page and fix every error. Then do the keyboard test by hand.',
+'Color contrast':'Check each text and background pair in the WebAIM Contrast Checker and fix any pair that fails.',
+'Keyboard access':'Put the mouse aside and press Tab through the page. Real button and a elements work with the keyboard without extra code.',
+'Visible focus':'Never remove the outline without replacing it. Style :focus-visible with a thick outline in a contrasting color.',
+'Heading order':'One h1 per page. Do not skip levels, and do not choose a heading for its size.',
+'Alt text':'Write the alt attribute to say what the image shows or does. Decorative images get alt="" so screen readers skip them.',
+'Form labels':'Use a label element whose for value matches the id of the input. Placeholder text does not count as a label.',
+'Link text':'Write "Download the syllabus" where you might have written "click here".',
+'Target size':'Give buttons enough padding to be comfortably larger than the minimum, and leave space between links that sit together.',
+'Reduced motion':'Put a prefers-reduced-motion media query in the CSS and turn animation off inside it.',
+'Captions':'Add a captions file to each video, and correct automatic captions before posting.',
+'Opening seconds':'Put the promise on screen as text at the very start. Do not open on a logo or a slow introduction.',
+'Sound-off design':'Add on-screen text or captions to the video, then watch it muted to check that it still makes sense.',
+'Cover frame':'Pick the cover frame yourself and put the promise on it, in place of the one the platform picks.'
+};
+var SK='page-maps-status-v1',ST={};try{ST=JSON.parse(localStorage.getItem(SK)||'{}')||{}}catch(e){}
+function skey(t,i,n){return (S.biz==='General'?'':S.biz+'|')+t.id+'|'+i+'|'+n}
+var BK='blueprint-biz-v1',BZ={list:['General','MedMasters Collaborative','Launch Studio','Refinery Aesthetics','The Radical Table','To Have and Hold','A course I teach'],cur:'General'};
+try{var bz=JSON.parse(localStorage.getItem(BK)||'null');if(bz&&bz.list&&bz.list.length)BZ=bz}catch(e){}
+var BRAND={fonts:1,colors:1,cards:1,button:1,level:1,custom:1,gfH:1,gfB:1,adobe:1,skin:1,bshape:1,bhover:1};
+function bk(t){return (S.biz==='General'?'':S.biz+'|')+t.id}
+function getv(t,k){var b=CH[S.biz+'|brand']||{},q=CH[bk(t)]||{};return BRAND[k]&&b[k]!==undefined?b[k]:q[k]}
+function setv(t,k,v){var key=BRAND[k]?S.biz+'|brand':bk(t);CH[key]=CH[key]||{};CH[key][k]=v;persist()}
+function saveBiz(){BZ.cur=S.biz;BZ.mode=S.mode;BZ.step=S.step;BZ.type=S.type;try{localStorage.setItem(BK,JSON.stringify(BZ))}catch(x){}}
+function counts(){
+  var t=T[S.type],now=[];
+  t.L.forEach(function(l,i){var d=0,p=0;l[2].forEach(function(n){var v=ST[skey(t,i,n)]|0;if(v===2)d++;if(v===1){p++;now.push([i,n])}});
+    var txt=l[2].length?d+' of '+l[2].length+' done'+(p?', '+p+' in progress':''):'';
+    var gs=groups(t,i),m=gs.filter(function(g){return made(t,g)}).length;if(gs.length)txt+=(txt?'. ':'')+m+' of '+gs.length+' choices made';
+    [].forEach.call(document.querySelectorAll('[data-c="'+i+'"]'),function(e){e.textContent=txt})});
+  var el=$('now');el.innerHTML='';
+  if(!now.length){el.textContent='Nothing is marked in progress for this kind of page yet. Click a level and set a status.';return}
+  now.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='pick';b.textContent='Level '+(x[0]+1)+': '+x[1];b.onclick=function(){S.lvl=x[0];draw();$('detail').scrollIntoView({block:'nearest'})};el.appendChild(b)});
+}
+var TOOLS='<p class="out"><b>Tools to run:</b> <a href="https://wave.webaim.org/" target="_blank" rel="noopener">WAVE checker</a>, <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener">PageSpeed Insights, which runs Lighthouse</a>, and the <a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener">WebAIM Contrast Checker</a>. Each opens in a new tab. Paste the page address into the first two.</p>';
+var CK='blueprint-choices-v1',CH={};try{CH=JSON.parse(localStorage.getItem(CK)||'{}')||{}}catch(e){}
+var F=[['Plus Jakarta Sans','Plus Jakarta Sans','Your MedMasters pairing'],['Cormorant Garamond','Jost','The Refinery pairing'],['Bricolage Grotesque','Instrument Sans','Friendly and modern'],['Gloock','Albert Sans','Bold serif headline with a quiet body'],['Newsreader','Hanken Grotesk','Reads like a magazine'],['Schibsted Grotesk','Schibsted Grotesk','Clean and newsy'],['Bodoni Moda','Karla','High contrast, fashion feel'],['Young Serif','Onest','Warm and plain'],['Bebas Neue','DM Sans','Your earlier Launch Studio pairing'],['DM Serif Display','DM Sans','Classic headline, simple body'],['Libre Caslon Text','Libre Franklin','Bookish and trustworthy'],['Marcellus','Mulish','Calm and refined'],['Italiana','Jost','Thin and elegant'],['Cinzel','Jost','Formal, carved capitals'],['Archivo Black','Archivo','Heavy and direct'],['Familjen Grotesk','Familjen Grotesk','Plain with a little character'],['Zilla Slab','Work Sans','Sturdy slab headline'],['Vollkorn','Cabin','Traditional and readable'],['Epilogue','Epilogue','Modern and wide']];
+var loaded={},sampled={};
+var GF={
+'Serif':['Cormorant Garamond','EB Garamond','Libre Caslon Text','Libre Baskerville','Newsreader','Source Serif 4','Crimson Pro','Spectral','Vollkorn','Bitter','Zilla Slab','Young Serif','Gloock','DM Serif Display','Bodoni Moda','Marcellus','Cinzel','Italiana','Prata','Cardo','Alegreya','Literata','Fraunces','Petrona','Rufina','Gilda Display','Frank Ruhl Libre','Noto Serif Display','Instrument Serif','Faustina'],
+'Sans':['Plus Jakarta Sans','DM Sans','Jost','Instrument Sans','Albert Sans','Hanken Grotesk','Schibsted Grotesk','Karla','Onest','Mulish','Work Sans','Libre Franklin','Cabin','Epilogue','Familjen Grotesk','Archivo','Bricolage Grotesque','Figtree','Outfit','Manrope','Urbanist','Lexend','Be Vietnam Pro','Red Hat Display','Public Sans','Atkinson Hyperlegible','Nunito Sans','Tenor Sans','Josefin Sans','Syne','Geologica','Rethink Sans','Gabarito','Afacad'],
+'Display':['Bebas Neue','Archivo Black','Abril Fatface','Unbounded','Anton','Oswald','Alfa Slab One','Limelight','Poiret One','Staatliches','Fjalla One','League Gothic','Yeseva One','Rozha One']};
+function sample(n){if(sampled[n]||loaded[n])return;sampled[n]=1;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+n.replace(/ /g,'+')+'&text='+encodeURIComponent(n+'Book your visit')+'&display=swap';document.head.appendChild(l)}
+function gallery(t){
+  if(!S.gal)return '<p><button type="button" class="pick" id="galbtn">Browse Google Fonts</button></p>';
+  var cat=S.cat||'Serif',hh=getv(t,'gfH'),bb=getv(t,'gfB'),g='<div class="galc" role="group" aria-label="Font group">';
+  Object.keys(GF).forEach(function(c){g+='<button type="button" class="pick" data-cat="'+c+'" aria-pressed="'+(c===cat)+'">'+c+' ('+GF[c].length+')</button>'});
+  g+='</div><p>Each name is shown in its own font. Use the buttons to set it as your headline font or your body font.</p><div class="gal">';
+  GF[cat].forEach(function(n){sample(n);g+='<div class="ft"><span class="ftn" style="font-family:\''+n+'\'">'+n+'</span><span class="fts" style="font-family:\''+n+'\'">Book your visit</span><span class="ftb"><button type="button" data-fh="'+n+'" aria-pressed="'+(hh===n)+'" aria-label="Use '+n+' for headlines">Headline</button><button type="button" data-fb="'+n+'" aria-pressed="'+(bb===n)+'" aria-label="Use '+n+' for body text">Body</button></span></div>'});
+  return g+'</div>'}
+function loadFont(n){n=String(n||'').replace(/[^A-Za-z0-9 ]/g,'').trim();if(!n||loaded[n])return n;loaded[n]=1;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+n.replace(/ /g,'+')+'&display=swap';document.head.appendChild(l);return n}
+function ownFonts(t){var c={gfH:getv(t,'gfH'),gfB:getv(t,'gfB'),adobe:getv(t,'adobe')},a=loadFont(c.gfH),b=loadFont(c.gfB);
+  return '<div class="own">'+gallery(t)+'<p>You can also type the exact name of any Google Font and press Tab. Pick "My own Google fonts" above to use it.</p><div class="cc"><label for="gfH">Headline font</label><input type="text" id="gfH" data-tx="gfH" value="'+esc(c.gfH||'')+'" autocomplete="off"><label for="gfB">Body font</label><input type="text" id="gfB" data-tx="gfB" value="'+esc(c.gfB||'')+'" autocomplete="off"></div><p class="ownS" id="ownS"><span class="fh" style="font-family:\''+esc(a)+'\'">A headline in this font</span><span class="fb" style="font-family:\''+esc(b)+'\'">Body text looks like this on the page.</span></p><div class="cc"><label for="adobe">Adobe font name, if you want one</label><input type="text" id="adobe" data-tx="adobe" value="'+esc(c.adobe||'')+'" autocomplete="off"></div><p>Adobe fonts cannot be shown in this page. The name goes into your build prompt.</p></div>'}
+function sw(a,b,c){return '<span class="sw"><span style="background:'+a+'"></span><span style="background:'+b+'"></span><span style="background:'+c+'"></span></span>'}
+function plain(a){return a.map(function(x){return [x,esc(x)]})}
+function card(c,n){return '<span class="sc '+c+'"><span class="scn">01</span><span class="scp"></span><span class="sct">Card title</span><span class="scb">One short line.</span></span>'+n}
+var G=[
+{id:'source',lv:0,label:'Where do visitors come from?',type:'radio',not:['student','ad'],opts:plain(['A paid ad','A social post or group','An email I send','Search','A link or QR code I hand out','Mixed'])},
+{id:'format',lv:1,label:'Still or video',type:'radio',not:[],only:['ad'],opts:plain(['Still image','Short video','Carousel of stills','A still version and a video version'])},
+{id:'shape',lv:1,label:'Shape',type:'checkbox',not:[],only:['ad'],opts:plain(['Square, 1 to 1','Vertical, 4 to 5','Full vertical, 9 to 16','Wide, 16 to 9'])},
+{id:'fonts',lv:1,label:'Fonts',type:'radio',not:[],opts:F.map(function(f){var n=f[0]===f[1]?f[0]:f[0]+' with '+f[1];return [n,'<span class="fh" style="font-family:\''+f[0]+'\'">A headline in this font</span><span class="fb" style="font-family:\''+f[1]+'\'">Body text looks like this on the page.</span><span class="fm">'+esc(n)+'. '+esc(f[2])+'.</span>']}).concat([['My own Google fonts','My own Google fonts, typed below'],['An Adobe font','An Adobe font, named below']])},
+{id:'colors',lv:1,label:'Colors',type:'radio',not:[],opts:[['Charcoal, oxblood and gold',sw('#1B1B1D','#8B3A2E','#D9BC82')+'Charcoal, oxblood and gold'],['Navy, brushed gold and terra cotta',sw('#1E3D4C','#B8924A','#C2734D')+'Navy, brushed gold and terra cotta'],['Keep the colors the site already has','Keep the colors the site already has'],['My own colors','My own colors, picked below']]},
+{id:'skin',lv:1,label:'Overall look',type:'radio',not:['student'],opts:[['Light and airy','<span class="sk k1"><span></span><span></span></span>Light and airy'],['Dark and bold','<span class="sk k2"><span></span><span></span></span>Dark and bold'],['Like a magazine','<span class="sk k3"><span></span><span></span></span>Like a magazine'],['Plain and minimal','<span class="sk k4"><span></span><span></span></span>Plain and minimal']]},
+{id:'hero',lv:1,label:'First screen layout',type:'radio',not:['student','ad'],opts:[['Words on the left, photo on the right','<span class="dg"><span class="t"></span><span class="p"></span></span>Words on the left, photo on the right'],['Large photo on top, words underneath','<span class="dg col"><span class="p"></span><span class="t"></span></span>Large photo on top, words underneath'],['Words only, in large type','<span class="dg"><span class="t"></span></span>Words only, in large type']]},
+{id:'cards',lv:2,label:'Card style',type:'radio',not:['ad'],opts:[['Shadow only',card('s1','Shadow only')],['Thin border',card('s2','Thin border')],['Big number',card('s3','Big number')],['Photo on top',card('s4','Photo on top')]]},
+{id:'extras',lv:2,label:'Sections to include',type:'checkbox',not:['ad'],opts:plain(['Photo carousel','Numbered steps','FAQ that opens and closes','Testimonial slot','Short video'])},
+{id:'button',lv:3,label:'Button style',type:'radio',not:[],opts:[['Solid square','<span class="sb b1">Book my visit</span>Solid square'],['Outline square','<span class="sb b2">Book my visit</span>Outline square'],['Text link with an arrow','<span class="sb b3">Book my visit \u2192</span>Text link with an arrow']]},
+{id:'bshape',lv:3,label:'Button shape',type:'radio',not:[],opts:[['Square corners','<span class="sb b1" style="border-radius:0">Book my visit</span>Square corners'],['Slightly rounded','<span class="sb b1" style="border-radius:6px">Book my visit</span>Slightly rounded'],['Fully rounded','<span class="sb b1" style="border-radius:999px">Book my visit</span>Fully rounded']]},
+{id:'bhover',lv:3,label:'What the button does when the mouse is over it',type:'radio',not:[],opts:[['Gets darker','<span class="sb b1 h1">Hover over me</span>Gets darker'],['Lifts with a shadow','<span class="sb b1 h2">Hover over me</span>Lifts with a shadow'],['Fills in from an outline','<span class="sb b2 h3">Hover over me</span>Fills in from an outline'],['Turns gold','<span class="sb b1 h4">Hover over me</span>Turns gold']]},
+{id:'form',lv:4,label:'What the form asks for',type:'checkbox',not:['ad'],opts:plain(['Email','First name','Last name','Phone number','A message box','No form on this page'])},
+{id:'followup',lv:5,label:'Follow-up',type:'radio',not:['student','ad'],opts:plain(['Emails after they sign up','No follow-up yet'])},
+{id:'level',lv:6,label:'Accessibility target',type:'radio',not:[],opts:plain(['WCAG 2.2 AA','AA, with AAA where achievable'])}
+];
+G.forEach(function(g){if(BRAND[g.id])BRAND['note_'+g.id]=1});
+function made(t,g){return chosen(t,g).length||(getv(t,'note_'+g.id)||'').length}
+var TL={0:[['Campaign URL Builder, for UTM links','https://ga-dev-tools.google/campaign-url-builder/'],['PageSpeed Insights','https://pagespeed.web.dev/']],1:[['Google Fonts','https://fonts.google.com/']],5:[['Microsoft Clarity, for heatmaps','https://clarity.microsoft.com/']],6:[['WAVE checker','https://wave.webaim.org/'],['PageSpeed Insights, which runs Lighthouse','https://pagespeed.web.dev/'],['WebAIM Contrast Checker','https://webaim.org/resources/contrastchecker/']]};
+function groups(t,i){return G.filter(function(g){return g.lv===i&&g.not.indexOf(t.id)<0&&(!g.only||g.only.indexOf(t.id)>-1)})}
+function chosen(t,g){var v=getv(t,g.id);return g.type==='checkbox'?(typeof v==='string'?[v]:(v||[])):(v||'')}
+function choices(t,i,only){
+  var gs=groups(t,i),h='';if(only)gs=gs.filter(function(g){return g.id===only});if(!gs.length)return '';
+  h+='<h3 class="ctm">Choices to make</h3>';
+  gs.forEach(function(g){var v=chosen(t,g);
+    h+='<fieldset class="cg"><legend>'+esc(g.label)+'</legend><div class="opts">';
+    var ex=((CH[S.biz+'|opts']||{})[g.id]||[]).map(function(x){return [x,esc(x)]});
+    g.opts.concat(ex).forEach(function(o){var on=g.type==='checkbox'?v.indexOf(o[0])>-1:v===o[0];
+      h+='<label class="ch"><input type="'+g.type+'" name="g_'+g.id+'" data-g="'+g.id+'" value="'+esc(o[0])+'"'+(on?' checked':'')+'><span class="chb">'+o[1]+'</span></label>'});
+    h+='</div><div class="addo"><label for="ao_'+g.id+'">Add your own</label><input type="text" id="ao_'+g.id+'" autocomplete="off"><button type="button" class="pick" data-addo="'+g.id+'">Add</button></div><div class="nt"><label for="nt_'+g.id+'">Or describe what you want in your own words</label><textarea id="nt_'+g.id+'" data-note="'+g.id+'">'+esc(getv(t,'note_'+g.id)||'')+'</textarea></div>';
+    if(g.id==='fonts'){F.forEach(function(f){loadFont(f[0]);loadFont(f[1])});h+=ownFonts(t)}
+    if(g.id==='colors'){var c=getv(t,'custom')||['#1B1B1D','#8B3A2E','#D9BC82'];
+      h+='<div class="cc">'+['Dark','Accent','Highlight'].map(function(n,k){return '<label for="cc'+k+'">'+n+'</label><input type="color" id="cc'+k+'" data-cc="'+k+'" value="'+esc(c[k])+'">'}).join('')+'</div>'}
+    h+='</fieldset>'});
+  return h;
+}
+function tools(i){var a=TL[i];if(!a)return '';return '<h3>Tools for this level</h3><p class="tl">'+a.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>'}).join('')+'</p><p>Each opens in a new tab.</p>'}
+var sampleP=(window.claude&&window.claude.use)?window.claude.use('sample'):Promise.resolve(null);
+function qaHTML(t,lvl){var qs=(getv(t,'qa')||{})[lvl]||[],h='<div class="qa" data-lvl="'+lvl+'"><h3>Ask Claude about this step</h3>';
+  qs.forEach(function(q){h+='<div class="aibox qb"><span class="ailab">You asked</span><div class="aitext">'+esc(q.q)+'</div><span class="ailab" style="margin-top:8px">Claude</span><div class="aitext">'+esc(q.a)+'</div></div>'});
+  h+='<div class="aibox qb" id="qlive" hidden><span class="ailab">Claude</span><div class="aitext" id="qlt"></div></div><div class="aisay"><label for="qin">Your question</label><input type="text" id="qin" autocomplete="off"><button type="button" class="pick" data-q="ask">Ask</button><button type="button" class="pick" data-q="pick">Which would you pick for me?</button></div><span class="aimsg" id="qmsg" role="status"></span></div>';return h}
+function askQ(text){var t=T[S.type],lvl=S.lvl,key=bk(t),wg=S.wg,L=['You are advising a small-business owner who builds her own web pages and ads. Answer her question about one step of planning a page.','','Business: '+lab(S.biz),'Kind of page: '+t.name,'About this page, in her words: '+(getv(t,'about')||'Not provided yet'),'Step: level '+(lvl+1)+', '+t.L[lvl][0]+'. '+t.L[lvl][1],'','Choices on this step and what she has picked:'];
+  groups(t,lvl).forEach(function(g){if(wg&&g.id!==wg)return;var v=chosen(t,g);if(g.type==='checkbox')v=v.join(', ');L.push('- '+g.label+'. Options: '+g.opts.map(function(o){return o[0]}).join('; ')+'. Picked: '+(v||'nothing yet')+(getv(t,'note_'+g.id)?'. Her own description: '+getv(t,'note_'+g.id):''))});
+  L.push('','Parts that belong at this level: '+(t.L[lvl][2].join(', ')||'none'),'','Her question: '+text,'','Rules: answer directly in plain everyday language, under 110 words. Plain text only, no markdown, no asterisks, no italics, no em dashes. If she asks which option to pick, name one option from the list and give the reason for this specific business. Never invent facts about her business, testimonials, numbers or prices.');
+  var msg=$('qmsg'),live=$('qlive'),lt=$('qlt');msg.textContent='Thinking...';
+  sampleP.then(function(s){if(!s){msg.textContent='Claude is not available in this view. Use the build prompt at the end and ask in a chat.';return}
+    live.hidden=false;return s(L.join('\n'),{cache:false,onText:function(x){lt.textContent=x.text}}).then(function(res){
+      CH[key]=CH[key]||{};var qa=CH[key].qa||{};qa[lvl]=(qa[lvl]||[]).concat([{q:text,a:String(res.text||'').replace(/\u2014/g,', ')}]).slice(-6);CH[key].qa=qa;persist(key.split('|')[0]);
+      var box=$('detail').querySelector('.qa');if(box&&S.lvl===lvl&&bk(T[S.type])===key){var d=document.createElement('div');d.innerHTML=qaHTML(T[S.type],lvl);box.parentNode.replaceChild(d.firstChild,box);var qi=$('qin');if(qi)qi.focus()}})
+  }).catch(function(e){var c=e&&e.code;msg.textContent=c==='not_granted'?'Claude was not allowed for this page, so there is no answer.':c==='rate_limited'?'Claude is busy right now. Try again in a minute.':'That did not work. Try again.'})}
+function recOf(t,lvl,n){return (getv(t,'rec')||{})[lvl+'|'+n]}
+function recHTML(t,lvl,n,j){var r=recOf(t,lvl,n);
+  if(!r||!r.text)return '<button type="button" class="pick" data-act="rec">Get Claude\'s recommendation</button><span class="aimsg" role="status"></span>';
+  return '<div class="aibox"><span class="ailab">'+(r.ok?'Approved recommendation':'Claude\'s recommendation')+'</span><div class="aitext">'+esc(r.text)+'</div></div><div class="aiact"><button type="button" class="pick" data-act="ok" aria-pressed="'+!!r.ok+'">'+(r.ok?'Approved':'Approve')+'</button><button type="button" class="pick" data-act="rec">Try another</button></div><div class="aisay"><label for="say'+j+'">Discuss it or ask for a change</label><input type="text" id="say'+j+'" autocomplete="off"><button type="button" class="pick" data-act="say">Send</button></div><span class="aimsg" role="status"></span>'}
+function recPrompt(t,lvl,n){var L=['You are advising a small-business owner who builds her own web pages and ads. Give a recommendation for ONE part of ONE page.','','Business: '+lab(S.biz),'Kind of page: '+t.name,'About this page, in her words: '+(getv(t,'about')||'Not provided yet'),'','Her choices so far:'];
+  t.L.forEach(function(l,i){groups(t,i).forEach(function(g){var v=chosen(t,g);if(g.type==='checkbox')v=v.join(', ');if(v)L.push('- '+g.label+': '+v)})});
+  L.push('','The part: '+n+' (level '+(lvl+1)+', '+t.L[lvl][0]+')','What it means: '+D[n],'How it is built: '+H[n],'','Write: first, one or two sentences of advice for this specific page. Then, if the part involves words, a ready-to-use draft she can paste, labelled Draft. If it is a setup task, give the exact steps.','Rules: plain everyday language. Plain text only, no markdown, no asterisks, no italics, no em dashes. Under 120 words. Never invent testimonials, numbers, credentials, prices, deadlines or guarantees. Where a real fact is needed, leave a slot in square brackets such as [your price]. If you cannot give useful advice without one missing fact, ask one short question.');
+  return L.join('\n')}
+function ask(dd,follow){var t=T[S.type],lvl=S.lvl,n=dd.getAttribute('data-p'),j=dd.getAttribute('data-j'),key=bk(t),rk=lvl+'|'+n;
+  CH[key]=CH[key]||{};var all=CH[key].rec||{},r=all[rk]||{},thread;
+  if(follow&&r.text)thread=(r.thread||[]).concat([{role:'assistant',content:r.text},{role:'user',content:follow}]);else thread=[{role:'user',content:recPrompt(t,lvl,n)}];
+  var msg=dd.querySelector('.aimsg'),out=dd.querySelector('.aitext');[].forEach.call(dd.querySelectorAll('button'),function(b){b.disabled=true});
+  if(msg)msg.textContent='Thinking...';
+  sampleP.then(function(s){if(!s){if(msg)msg.textContent='Claude is not available in this view. Use the build prompt at the end and ask in a chat.';[].forEach.call(dd.querySelectorAll('button'),function(b){b.disabled=false});return}
+    return s(thread,{cache:false,onText:function(x){if(out)out.textContent=x.text;else if(msg)msg.textContent=x.text}}).then(function(res){
+      all[rk]={text:String(res.text||'').replace(/\u2014/g,', '),ok:false,thread:thread.slice(-9)};CH[key]=CH[key]||{};CH[key].rec=all;persist(key.split('|')[0]);
+      if(dd.isConnected!==false)dd.innerHTML=recHTML(t,lvl,n,j)})
+  }).catch(function(e){var c=e&&e.code;[].forEach.call(dd.querySelectorAll('button'),function(b){b.disabled=false});if(msg)msg.textContent=c==='not_granted'?'Claude was not allowed for this page, so no recommendation was made.':c==='rate_limited'?'Claude is busy right now. Try again in a minute.':'That did not work. Try again.'})}
+function prompt(){
+  var t=T[S.type],L=['BUILD BRIEF from Blueprint','','Business: '+lab(S.biz),'Kind of page: '+t.name,'','My choices:'];
+  t.L.forEach(function(l,i){groups(t,i).forEach(function(g){var v=chosen(t,g);if(g.type==='checkbox')v=v.join(', ');
+    if(g.id==='colors'&&v==='My own colors')v+=' ('+(getv(t,'custom')||[]).join(', ')+')';
+    if(g.id==='fonts'&&v==='My own Google fonts')v='Google Fonts: '+(getv(t,'gfH')||'not named')+' for headlines, '+(getv(t,'gfB')||'not named')+' for body';
+    if(g.id==='fonts'&&v==='An Adobe font')v='Adobe Fonts: '+(getv(t,'adobe')||'not named')+'. I will supply the Adobe web project code.';
+    var nt=getv(t,'note_'+g.id);if(nt)v=(v?v+'. ':'')+'In my own words: '+nt;
+    L.push('- Level '+(i+1)+', '+g.label+': '+(v||'Not chosen yet, recommend one and say why'))})});
+  var ab=getv(t,'about');if(ab)L.splice(4,0,'About this page: '+ab);
+  var recs=getv(t,'rec')||{},okd=[];Object.keys(recs).forEach(function(k){if(recs[k]&&recs[k].ok)okd.push('- '+k.split('|')[1]+': '+recs[k].text.replace(/\n+/g,' '))});
+  if(okd.length){L.push('','Recommendations I approved in Blueprint, use these:');L=L.concat(okd)}
+  var work=[],rest=[];
+  t.L.forEach(function(l,i){l[2].forEach(function(n){var v=ST[skey(t,i,n)]|0;(v?work:rest).push('- Level '+(i+1)+' '+l[0]+': '+n+(v===2?' (done)':v===1?' (in progress)':''))})});
+  if(work.length){L.push('','Parts I am working on or have finished:');L=L.concat(work);L.push('','Parts not started yet:');L=L.concat(rest)}
+  else{L.push('','Parts on the map for this kind of page:');L=L.concat(rest)}
+  L.push('','Leave out of this page. Follow this unless I tell you otherwise: '+t.out,'','Rules:','- No invented testimonials, numbers, badges or deadlines. Leave a marked slot and ask me.','- Do not use the standard template of one headline, three feature boxes and a button.','- Meet the accessibility target above on every page.','- Keep what already works on my existing pages.','','Before you build, tell me which of these parts and choices you would change for this project, and why.');
+  return L.join('\n');
+}
+var ICON=['<path d="M4 17h18M16 11l6 6-6 6"/><rect x="24" y="8" width="6" height="18"/>','<rect x="4" y="6" width="26" height="20"/><path d="M4 12h26M9 17h10"/>','<path d="M6 9h22M6 15h22M6 21h14"/>','<rect x="5" y="11" width="24" height="12"/><path d="M12 17h10"/>','<circle cx="17" cy="17" r="11"/><path d="M12 17l4 4 7-8"/>','<rect x="4" y="8" width="26" height="18"/><path d="M4 9l13 10 13-10"/>','<circle cx="17" cy="7" r="3"/><path d="M6 13h22M17 13v8M17 21l-6 9M17 21l6 9"/>'];
+var S={type:0,view:'flow',lvl:0,biz:'General'};
+var $=function(i){return document.getElementById(i)};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var hasGen=Object.keys(CH).some(function(k){return k.indexOf('|')<0})||Object.keys(ST).some(function(k){return k.split('|').length===3});
+BZ.list=BZ.list.filter(function(n){return n!=='General'||hasGen});
+function lab(n){return n==='General'?'Earlier choices, no business yet':n}
+S.biz=BZ.cur||BZ.list[0];if(BZ.list.indexOf(S.biz)<0){S.biz=BZ.list[0];BZ.step=0}S.mode=BZ.mode||'walk';S.step=BZ.step||0;if(BZ.type>=0&&BZ.type<T.length)S.type=BZ.type;
+var typesEl=$('types');
+T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='pick';b.textContent=t.name;b.onclick=function(){S.type=i;S.lvl=0;draw()};typesEl.appendChild(b)});
+[].forEach.call(document.querySelectorAll('#views button'),function(b){b.onclick=function(){S.view=b.getAttribute('data-view');draw()}});
+var moved=false;
+function pick(i){if(moved)return;S.lvl=i;draw()}
+function wsteps(){var t=T[S.type],a=[{k:'biz'},{k:'type'},{k:'about'}];t.L.forEach(function(l,i){var gs=groups(t,i);if(!gs.length)a.push({k:'lvl',lvl:i,g:null,last:true});gs.forEach(function(g,j){a.push({k:'lvl',lvl:i,g:g.id,last:j===gs.length-1})})});a.push({k:'prompt'});return a}
+function nsteps(){return wsteps().length}
+function inprog(){var seen={},out=[],sb=S.biz,st=S.type;
+  function add(b,tid){var k=b+'|'+tid,ti=-1;if(seen[k])return;T.forEach(function(tt,i){if(tt.id===tid)ti=i});if(ti<0||BZ.list.indexOf(b)<0)return;seen[k]=1;
+    S.biz=b;S.type=ti;var ws=wsteps(),tot=0,nmade=0,first=-1;ws.forEach(function(s,i){if(s.k==='lvl'&&s.g){tot++;var g=G.filter(function(x){return x.id===s.g})[0];if(made(T[ti],g))nmade++;else if(first<0)first=i}});
+    out.push({b:b,ti:ti,tot:tot,made:nmade,step:first<0?ws.length-1:first})}
+  Object.keys(CH).forEach(function(k){var q=k.split('|');if(q.length===2&&q[1]!=='brand')add(q[0],q[1])});
+  Object.keys(ST).forEach(function(k){var q=k.split('|');if(q.length===4&&ST[k])add(q[0],q[1])});
+  S.biz=sb;S.type=st;return out}
+function walk(){
+  var n=nsteps(),wb=$('wbody');if(S.step>=n)S.step=n-1;if(S.step<0)S.step=0;
+  $('wprog').textContent=S.step===0?'Start':'Step '+(S.step+1)+' of '+n+' for '+lab(S.biz);$('wfill').style.width=Math.round(S.step/(n-1)*100)+'%';
+  wb.innerHTML='';$('detail').hidden=true;$('promptsec').hidden=true;
+  var cur=wsteps()[S.step];S.wg=null;S.wlast=true;
+  if(S.step===0){
+    var ip=inprog();
+    wb.innerHTML='<h2 class="wh" id="wh" tabindex="-1">Which business are you working on today?</h2><p class="wsub">Each business keeps its own Blueprint, with its own fonts, colors and choices.</p>'+(ip.length?'<h3 class="wk2">Pick up where you left off</h3><div class="tiles" id="wr"></div><h3 class="wk2">Or start a new page for a business</h3>':'')+'<div class="tiles" id="wt"></div><div class="wadd"><label for="newbiz2">Add a business or client</label><input type="text" id="newbiz2" autocomplete="off"><button type="button" class="pick" id="addbiz2">Add</button></div>';
+    BZ.list.forEach(function(nm){var b=document.createElement('button');b.type='button';b.className='tile';b.textContent=lab(nm);b.setAttribute('aria-pressed',nm===S.biz);b.onclick=function(){S.biz=nm;go(1)};$('wt').appendChild(b)});
+    ip.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='tile';b.innerHTML=esc(lab(x.b))+'<small>'+esc(T[x.ti].name)+'. '+x.made+' of '+x.tot+' choices made.</small>';b.onclick=function(){S.biz=x.b;S.type=x.ti;go(x.step)};$('wr').appendChild(b)});
+    $('addbiz2').onclick=function(){var v=$('newbiz2').value.replace(/[<>|]/g,'').trim();if(!v)return;if(BZ.list.indexOf(v)<0)BZ.list.push(v);S.biz=v;go(1)};
+  }else if(S.step===1){
+    wb.innerHTML='<h2 class="wh" id="wh" tabindex="-1">What are you building?</h2><p class="wsub">Pick one. You can plan another after this.</p><div class="tiles" id="wt"></div>';
+    T.forEach(function(tt,i){var b=document.createElement('button');b.type='button';b.className='tile';b.innerHTML=esc(tt.name)+'<small>'+esc(tt.about)+'</small>';b.setAttribute('aria-pressed',i===S.type);b.onclick=function(){S.type=i;go(2)};$('wt').appendChild(b)});
+  }else if(cur.k==='about'){
+    wb.innerHTML='<h2 class="wh" id="wh" tabindex="-1">Tell Claude about this page</h2><p class="wsub">Who is it for, and what do you offer? A few plain sentences. Claude uses this for every recommendation.</p><label for="about2" class="sr">About this page</label><textarea id="about2" class="abt"></textarea>';
+    $('about2').value=getv(T[S.type],'about')||'';$('about2').onchange=function(){setv(T[S.type],'about',this.value.trim())};
+  }else if(cur.k==='lvl'){S.lvl=cur.lvl;S.wg=cur.g;S.wlast=cur.last;$('detail').hidden=false}
+  else{$('promptsec').hidden=false;$('pw').hidden=false;$('mk').hidden=true}
+  $('wback').hidden=S.step===0;$('wnext').hidden=S.step<2;
+  $('wnext').textContent=S.step===n-1?'Plan another page':S.step===n-2?'Write my build prompt':'Next';
+}
+function go(s){S.step=s;saveBiz();draw();var f=$('wh')||$('lvh');if(S.step===nsteps()-1){$('pbox').value=prompt();f=$('pbox')}if(f&&f.focus)f.focus();try{window.scrollTo(0,0)}catch(e){}}
+function draw(){
+  var w=S.mode==='walk';document.body.classList.toggle('walk',w);$('allview').hidden=w;$('walktop').hidden=!w;$('walknav').hidden=!w;
+  $('mwalk').setAttribute('aria-pressed',w);$('mall').setAttribute('aria-pressed',!w);
+  if(w)walk();else{$('detail').hidden=false;$('promptsec').hidden=false;$('mk').hidden=false}
+  var t=T[S.type];
+  [].forEach.call(typesEl.querySelectorAll('button'),function(b,i){b.setAttribute('aria-pressed',i===S.type)});
+  var bl=$('bizlist');bl.innerHTML='';BZ.list.forEach(function(n){var b=document.createElement('button');b.type='button';b.className='pick';b.textContent=lab(n);b.setAttribute('aria-pressed',n===S.biz);b.onclick=function(){S.biz=n;saveBiz();draw()};bl.appendChild(b)});
+  [].forEach.call(document.querySelectorAll('#views button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-view')===S.view)});
+  $('about').innerHTML='<b>'+esc(t.name)+'.</b> '+esc(t.about);
+  $('flowview').hidden=S.view!=='flow';$('stackview').hidden=S.view!=='stack';
+  var f=$('flow'),st=$('stack'),lg=$('legend');f.innerHTML='';st.innerHTML='';lg.innerHTML='';
+  t.L.forEach(function(l,i){
+    if(i){var a=document.createElement('li');a.className='arrow';a.setAttribute('aria-hidden','true');a.textContent='\u2192';f.appendChild(a)}
+    var li=document.createElement('li');li.className='node';
+    li.innerHTML='<button type="button" aria-pressed="'+(i===S.lvl)+'"><svg viewBox="0 0 34 34" aria-hidden="true">'+ICON[i]+'</svg><span class="lvl">Level '+(i+1)+'</span><span class="ttl">'+esc(l[0])+'</span><span class="parts">'+esc(l[2].join(', ')||'No parts at this level')+'</span><span class="cnt" data-c="'+i+'"></span></button>';
+    li.firstChild.onclick=function(){pick(i)};f.appendChild(li);
+    var p=document.createElement('button');p.type='button';p.className='plate';p.setAttribute('aria-pressed',i===S.lvl);p.setAttribute('tabindex','-1');p.setAttribute('aria-hidden','true');
+    p.style.transform='translateZ('+((t.L.length-1)/2-i)*78+'px)';
+    p.innerHTML='<b>0'+(i+1)+'</b><span>'+esc(l[0])+'</span>';p.onclick=function(){pick(i)};st.appendChild(p);
+    var q=document.createElement('li');q.innerHTML='<button type="button" aria-pressed="'+(i===S.lvl)+'">Level '+(i+1)+': '+esc(l[0])+' <span class="cnt" data-c="'+i+'"></span></button>';q.firstChild.onclick=function(){pick(i)};lg.appendChild(q);
+  });
+  var l=t.L[S.lvl],h='',head='<h2 tabindex="-1" id="lvh">Level '+(S.lvl+1)+': <b>'+esc(l[0])+'</b></h2><p>'+esc(l[1])+'</p>';
+  l[2].forEach(function(n,j){var v=ST[skey(t,S.lvl,n)]|0;h+='<dt>'+esc(n)+'</dt><dd>'+esc(D[n])+'</dd><dd class="how"><b>How it is built:</b> '+esc(H[n])+'</dd><dd class="st"><label for="st'+j+'">Status of '+esc(n)+'</label><select id="st'+j+'" data-n="'+esc(n)+'"><option value="0"'+(v===0?' selected':'')+'>Not started</option><option value="1"'+(v===1?' selected':'')+'>In progress</option><option value="2"'+(v===2?' selected':'')+'>Done</option></select></dd><dd class="ai" data-p="'+esc(n)+'" data-j="'+j+'">'+recHTML(t,S.lvl,n,j)+'</dd>'});
+  var parts='<div class="ab"><label for="about">Tell Claude about this page: who it is for and what you offer. It is used for every recommendation.</label><textarea id="about" data-ab="1">'+esc(getv(t,'about')||'')+'</textarea></div><p class="stn">The status on each part is your own checklist. It also goes into the build prompt, so Claude knows what is already done and what still needs building.</p><dl>'+h+'</dl>',ch=choices(t,S.lvl),out='<p class="out"><b>Leave out of this kind of page:</b> '+esc(t.out)+'</p>';
+  if(S.mode==='walk'){var wgl=S.wg?G.filter(function(x){return x.id===S.wg})[0].label:l[0];
+    h='<p class="wk">Level '+(S.lvl+1)+': '+esc(l[0])+'</p><h2 tabindex="-1" id="lvh">'+esc(wgl)+'</h2>'+(S.wg?'':'<p>'+esc(l[1])+'</p>')+(S.wg?choices(t,S.lvl,S.wg):'')+qaHTML(t,S.lvl)+(S.wlast?(l[2].length?'<details class="pd"'+(S.wg&&!S.pd?'':' open')+'><summary>Parts at this level, with Claude\'s recommendations ('+l[2].length+')</summary>'+parts+'</details>':'')+tools(S.lvl)+out:'')}
+  else h=head+'<h3>Parts at this level</h3>'+parts+ch+qaHTML(t,S.lvl)+tools(S.lvl)+out;
+  $('detail').innerHTML=h;
+  counts();
+}
+$('detail').addEventListener('change',function(e){var n=e.target.getAttribute('data-n');if(!n)return;ST[skey(T[S.type],S.lvl,n)]=+e.target.value;persistS();counts()});
+$('detail').addEventListener('change',function(e){var g=e.target.getAttribute('data-g'),c=e.target.getAttribute('data-cc'),tx=e.target.getAttribute('data-tx'),t=T[S.type];if(e.target.getAttribute('data-note')){setv(t,'note_'+e.target.getAttribute('data-note'),e.target.value.trim());counts();return}if(e.target.getAttribute('data-ab')){setv(t,'about',e.target.value.trim());return}if(!g&&c===null&&!tx)return;
+  if(tx){setv(t,tx,e.target.value.replace(/[^A-Za-z0-9 ]/g,'').trim());
+    var s=$('ownS');if(s&&tx!=='adobe'){s.children[0].style.fontFamily="'"+loadFont(getv(t,'gfH'))+"'";s.children[1].style.fontFamily="'"+loadFont(getv(t,'gfB'))+"'"}return}
+  if(c!==null){var a=(getv(t,'custom')||['#1B1B1D','#8B3A2E','#D9BC82']).slice();a[+c]=e.target.value;setv(t,'custom',a)}
+  else if(e.target.type==='checkbox'){setv(t,g,[].map.call($('detail').querySelectorAll('input[data-g="'+g+'"]:checked'),function(x){return x.value}))}
+  else setv(t,g,e.target.value);
+  counts()});
+$('detail').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button'):null;if(!b)return;var act=b.getAttribute('data-act'),qq=b.getAttribute('data-q'),ao=b.getAttribute('data-addo');
+  if(qq){var qv=qq==='pick'?'Which of these options would you pick for this page, and why?':$('qin').value.trim();if(qv)askQ(qv);return}
+  if(ao){var ai=$('ao_'+ao),av=ai.value.replace(/[<>]/g,'').trim();if(!av)return;var ok=S.biz+'|opts';CH[ok]=CH[ok]||{};CH[ok][ao]=(CH[ok][ao]||[]);if(CH[ok][ao].indexOf(av)<0)CH[ok][ao].push(av);
+    var gg=G.filter(function(x){return x.id===ao})[0],tt2=T[S.type];if(gg.type==='checkbox'){var cv=chosen(tt2,gg).slice();if(cv.indexOf(av)<0)cv.push(av);setv(tt2,ao,cv)}else setv(tt2,ao,av);
+    draw();var nf=$('ao_'+ao);if(nf)nf.focus();return}
+  if(act){var dd=b.closest('.ai'),tt=T[S.type],kk=bk(tt),rk2=S.lvl+'|'+dd.getAttribute('data-p');
+    if(act==='rec')ask(dd,null);
+    else if(act==='say'){var inp=dd.querySelector('input'),v=inp.value.trim();if(v)ask(dd,v)}
+    else if(act==='ok'){var rr=(CH[kk]||{}).rec;if(rr&&rr[rk2]){rr[rk2].ok=!rr[rk2].ok;persist();dd.innerHTML=recHTML(tt,S.lvl,dd.getAttribute('data-p'),dd.getAttribute('data-j'));var nb=dd.querySelector('[data-act=ok]');if(nb)nb.focus()}}
+    return}
+  var t=T[S.type],fh=b.getAttribute('data-fh'),fb=b.getAttribute('data-fb'),c=b.getAttribute('data-cat');
+  if(b.id==='galbtn'){S.gal=true}else if(c){S.cat=c}else if(fh){setv(t,'gfH',fh);setv(t,'fonts','My own Google fonts')}else if(fb){setv(t,'gfB',fb);setv(t,'fonts','My own Google fonts')}else return;
+  draw();var f=$('detail').querySelector(fh?'[data-fh="'+fh+'"]':fb?'[data-fb="'+fb+'"]':c?'[data-cat="'+c+'"]':'[data-cat]');if(f)f.focus()});
+function theme(th){document.documentElement.setAttribute('data-theme',th);BZ.theme=th;$('tlight').setAttribute('aria-pressed',th==='light');$('tdark').setAttribute('aria-pressed',th==='dark')}
+$('tlight').onclick=function(){theme('light');saveBiz()};$('tdark').onclick=function(){theme('dark');saveBiz()};
+$('mwalk').onclick=function(){S.mode='walk';saveBiz();draw()};$('mall').onclick=function(){S.mode='all';saveBiz();draw()};
+$('wback').onclick=function(){go(S.step-1)};$('wnext').onclick=function(){go(S.step===nsteps()-1?1:S.step+1)};
+$('detail').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='qin'){e.preventDefault();var qv2=e.target.value.trim();if(qv2)askQ(qv2);return}
+  if(e.key==='Enter'&&e.target.id&&e.target.id.indexOf('ao_')===0){e.preventDefault();var ab2=$('detail').querySelector('[data-addo="'+e.target.id.slice(3)+'"]');if(ab2)ab2.click();return}
+  if(e.key==='Enter'&&e.target.id&&e.target.id.indexOf('say')===0){e.preventDefault();var dd=e.target.closest('.ai'),v=e.target.value.trim();if(v)ask(dd,v)}});
+$('detail').addEventListener('click',function(e){var s=e.target.closest?e.target.closest('summary'):null;if(s&&s.parentNode.className==='pd')S.pd=!s.parentNode.open});
+var dbP=(window.claude&&window.claude.use)?window.claude.use('db'):Promise.resolve(null),DB=null,dbReady=false,dirty={},pushing={},ptimer=null;
+function slug(b){return b.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'x'}
+function setSync(s){var e=$('sync');if(e)e.textContent=s}
+function collect(b){var q=b+'|',o={pages:{},brand:CH[q+'brand']||{},opts:CH[q+'opts']||{},status:{}};Object.keys(CH).forEach(function(k){if(k.indexOf(q)===0){var r=k.slice(q.length);if(r!=='brand'&&r!=='opts')o.pages[r]=CH[k]}});Object.keys(ST).forEach(function(k){if(k.indexOf(q)===0)o.status[k.slice(q.length)]=ST[k]});return o}
+function applyDoc(b,o){var q=b+'|';Object.keys(CH).forEach(function(k){if(k.indexOf(q)===0)delete CH[k]});Object.keys(ST).forEach(function(k){if(k.indexOf(q)===0)delete ST[k]});
+  if(o.brand)CH[q+'brand']=o.brand;if(o.opts)CH[q+'opts']=o.opts;Object.keys(o.pages||{}).forEach(function(r){CH[q+r]=o.pages[r]});Object.keys(o.status||{}).forEach(function(r){ST[q+r]=o.status[r]})}
+function touch(b){b=b||S.biz;if(!b||b==='General')return;BZ.stamps=BZ.stamps||{};BZ.stamps[b]=new Date().toISOString();try{localStorage.setItem(BK,JSON.stringify(BZ))}catch(x){}dirty[b]=1;if(dbReady){setSync('Saving...');clearTimeout(ptimer);ptimer=setTimeout(pushAll,1500)}}
+function pushAll(){Object.keys(dirty).forEach(function(b){if(pushing[b])return;delete dirty[b];pushing[b]=1;
+  DB.doc('blueprints/'+slug(b)).set({biz:b,json:JSON.stringify(collect(b)),updated:BZ.stamps[b]}).then(function(){pushing[b]=0;if(dirty[b])pushAll();else if(!Object.keys(dirty).length)setSync('Saved to your Claude account')},function(){pushing[b]=0;setSync('Could not save to your account. Saved on this device.')})})}
+function persist(b){try{localStorage.setItem(CK,JSON.stringify(CH))}catch(x){}touch(b)}
+function persistS(){try{localStorage.setItem(SK,JSON.stringify(ST))}catch(x){}touch()}
+dbP.then(function(db){if(!db){setSync('Saved on this device only');return}
+  var done=false,tm=setTimeout(function(){if(!done){done=true;setSync('Saved on this device only')}},10000);
+  db.collection('blueprints').get().then(function(snap){if(done)return;done=true;clearTimeout(tm);
+    var docs=snap.docs||[],changed=false;
+    if(!docs.length&&snap.metadata&&snap.metadata.fromCache){setSync('Saved on this device only');return}
+    var rows=docs.map(function(d){return d.data?d.data():null}).filter(function(x){return x&&x.biz&&x.json});
+    rows.forEach(function(x){var loc=(BZ.stamps||{})[x.biz];if(loc&&loc>=x.updated)return;var o;try{o=JSON.parse(x.json)}catch(e){return}
+      applyDoc(x.biz,o);BZ.stamps=BZ.stamps||{};BZ.stamps[x.biz]=x.updated;if(BZ.list.indexOf(x.biz)<0)BZ.list.push(x.biz);delete dirty[x.biz];changed=true});
+    DB=db;dbReady=true;
+    if(changed){try{localStorage.setItem(CK,JSON.stringify(CH));localStorage.setItem(SK,JSON.stringify(ST));localStorage.setItem(BK,JSON.stringify(BZ))}catch(e){}
+      var ae=document.activeElement,tag=ae&&ae.tagName;if(tag!=='INPUT'&&tag!=='TEXTAREA'&&tag!=='SELECT')draw()}
+    Object.keys(BZ.stamps||{}).forEach(function(b){var has=rows.some(function(x){return x.biz===b&&x.updated>=BZ.stamps[b]});if(!has)dirty[b]=1});
+    if(Object.keys(dirty).length)pushAll();else setSync('Saved to your Claude account');
+  },function(){if(done)return;done=true;clearTimeout(tm);setSync('Saved on this device only')})});
+$('addbiz').onclick=function(){var v=$('newbiz').value.replace(/[<>|]/g,'').trim();if(!v)return;if(BZ.list.indexOf(v)<0)BZ.list.push(v);S.biz=v;$('newbiz').value='';saveBiz();draw()};
+$('mk').onclick=function(){$('pw').hidden=false;$('pbox').value=prompt();$('pbox').focus()};
+$('cp').onclick=function(){var b=$('pbox'),s=$('said');b.value=prompt();var ok=function(){s.textContent='Copied.'},no=function(){b.focus();b.select();s.textContent='Selected. Press Ctrl or Command and C to copy.'};try{navigator.clipboard.writeText(b.value).then(ok,no)}catch(x){no()}};
+var turn=$('turn'),tilt=$('tilt'),scene=$('scene');
+function spin(){$('stack').style.transform='rotateX('+tilt.value+'deg) rotateZ('+turn.value+'deg)'}
+turn.oninput=tilt.oninput=spin;
+var drag=null;
+scene.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,t:+turn.value,l:+tilt.value};moved=false});
+window.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;if(!moved)return;
+  var a=drag.t-dx*0.5;if(a>180)a-=360;if(a<-180)a+=360;turn.value=a;tilt.value=Math.max(20,Math.min(85,drag.l-dy*0.3));spin()});
+window.addEventListener('pointerup',function(){drag=null;setTimeout(function(){moved=false},0)});
+window.__T=T;window.__D=D;window.__H=H;
+theme(BZ.theme||'light');spin();draw();if(S.mode==='walk'&&S.step===nsteps()-1)$('pbox').value=prompt();
+})();
+</script>
+<script>
+(function(){
+  function send(){try{parent.postMessage({id:'page-engineering-maps',type:'iframe-height',height:document.documentElement.scrollHeight},'*')}catch(e){}}
+  if(window.ResizeObserver)new ResizeObserver(send).observe(document.body);
+  window.addEventListener('load',send);window.addEventListener('resize',send);
+})();
+</script>
+</body>
+</html>
