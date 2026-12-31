@@ -270,6 +270,34 @@ body.walk .cg{margin-top:18px}
     <div class="aibox" id="ckbox" hidden style="margin-top:14px"><span class="ailab">Claude's ratings</span><div class="aitext" id="ckout"></div><ul id="cksrc" style="margin:10px 0 0;padding-left:18px;font-size:15px"></ul></div>
     <p style="font-size:14px;margin-top:10px">These ratings are a first check, not medical or legal advice. Health claims on a live page still need review by the person responsible for them.</p>
   </section>
+<style>
+.tbtn{width:34px;height:34px;border-radius:50%;border:1.5px solid #8B3A2E;background:var(--card);color:var(--accent);font-weight:600;font-size:16px;line-height:1;padding:0;flex:none}
+.tbtn:hover{background:#8B3A2E;color:#fff}
+.hrow{display:flex;align-items:center;gap:12px;margin-bottom:10px}.hrow h2{margin:0}
+body.walk .cg .tbtn{display:none}.cg .tbtn{margin:0 0 10px}
+#tdlg{border:0;border-radius:6px;padding:0;width:min(680px,94vw);max-height:88vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#tdlg::backdrop{background:rgba(0,0,0,.45)}
+.tdin{padding:24px}
+.tdtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.tdtop h2{font-weight:300;font-size:26px;margin:0;line-height:1.2}
+.tdin h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--accent);margin:20px 0 6px}
+.tdin p{margin:0;font-size:16px}
+#tdq{font-size:18px}
+.tdin label{display:block;font-weight:500;margin:14px 0 6px}
+.tdin textarea{width:100%;min-height:90px;font:inherit;font-size:16px;padding:10px;border:1px solid #77777c;border-radius:4px;background:var(--card);color:var(--ink);margin-bottom:10px}
+#tdthread{margin-top:12px}
+#tdmsg{margin-left:10px;color:var(--accent)}
+</style>
+  <dialog id="tdlg" aria-labelledby="tdh"><div class="tdin">
+    <div class="tdtop"><h2 id="tdh"></h2><button type="button" class="pick" id="tdx">Close</button></div>
+    <h3>What to do</h3><p>Read the note, then pick the option that fits this business. If none fits, add your own or describe it in your own words.</p>
+    <h3>What to choose and why</h3><p id="tdw"></p>
+    <h3>How sure is this</h3><p id="tde"></p>
+    <h3>Your turn</h3><p id="tdq"></p>
+    <div id="tdthread"></div>
+    <label for="tda">Your answer, or a question of your own</label><textarea id="tda"></textarea>
+    <button type="button" class="pick go2" id="tdgo">Get feedback</button><button type="button" class="pick" id="tdreset" style="margin-left:8px">Start this one over</button><span id="tdmsg" role="status" aria-live="polite"></span>
+  </div></dialog>
   <div id="walknav"><button type="button" class="pick" id="wback">Back</button><button type="button" class="pick go2" id="wnext">Next</button></div>
 </main>
 
@@ -591,6 +619,44 @@ form:['Well supported','Many form tests show shorter forms are finished more oft
 followup:['Convention','Common marketing practice. How much it helps depends on the offer.'],
 level:['Requirement','WCAG 2.2 AA is the level named in most accessibility rules.']
 };
+var TQ={
+source:'A visitor clicks an ad that says "Free skin consult this month" and lands on a page headed "Welcome to our practice". What is wrong, and how would you fix it?',
+format:'You have one message to test and a small budget. Would you start with a still or a video, and why?',
+shape:'Your ad will run in Instagram stories. Which shape do you make, and what goes wrong if you reuse a wide image?',
+fonts:'You found a decorative display font you love. Where on the page can it go, and where should it not go?',
+colors:'Your accent color is on the buttons, the headings and the borders. Why might visitors miss the button, and what would you change?',
+skin:'A course page has a lot of reading on it. Which overall look would you choose, and why?',
+hero:'You have no good photo yet. Which first-screen layout do you choose, and why not use a stock photo?',
+cards:'You are showing three steps that happen in order. Which card style fits, and why?',
+extras:'You have five photos and want a carousel. What do most visitors end up seeing, and what does that mean for the first slide?',
+testi:'A visitor is hesitating at the price. Which testimonial format helps most there, and what should it say?',
+tperm:'A student sends you a kind email about your course. What do you need before quoting it on a page?',
+button:'A page has "Book now" and "Learn more" side by side, both solid. What is the problem, and how do you fix it?',
+bshape:'Does the shape of a button change how many people click it? What matters more?',
+bhover:'Why can a button not depend on its hover effect to look clickable?',
+form:'You want as many people as possible to download a free guide. Which fields do you ask for, and why?',
+followup:'Why might you finish the follow-up emails before you pay for ads?',
+level:'What is the difference between AA and AAA, and which one is the floor for a school page?'
+};
+function tbtn(g){return '<button type="button" class="tbtn" data-teach="'+g.id+'" aria-label="Open the teaching note for '+esc(g.label)+'">T</button>'}
+var teachId=null;
+function teachMsgs(){return ((CH['_all|teach']||{})[teachId]||[])}
+function drawTeach(){var g=G.filter(function(x){return x.id===teachId})[0],th=$('tdthread');
+  $('tdh').textContent='Teaching note: '+g.label;$('tdw').textContent=WHY[g.id];$('tde').textContent=EV[g.id][0]+'. '+EV[g.id][1];$('tdq').textContent=TQ[g.id];
+  th.innerHTML='';teachMsgs().forEach(function(m){var d=document.createElement('div');d.className='aibox qb';var l=document.createElement('span');l.className='ailab';l.textContent=m.who==='you'?'Your answer':'Claude';var t=document.createElement('div');t.className='aitext';t.textContent=m.text;d.appendChild(l);d.appendChild(t);th.appendChild(d)});
+  $('tda').value='';$('tdmsg').textContent='';$('tdreset').hidden=!teachMsgs().length}
+function openTeach(id){teachId=id;drawTeach();var d=$('tdlg');if(d.showModal)d.showModal();else d.setAttribute('open','')}
+function teachSend(){var ans=$('tda').value.trim(),id=teachId,g=G.filter(function(x){return x.id===id})[0],msg=$('tdmsg');if(!ans){msg.textContent='Type your answer first.';return}
+  var prior=teachMsgs().slice(-8),base=['You are a patient teacher. Your student plans web pages and ads for her own businesses and is learning to think like a developer and designer, without writing code.','','Topic: '+g.label,'The teaching note she read: '+WHY[id],'How sure the note is: '+EV[id][0]+'. '+EV[id][1],'The question she was asked: '+TQ[id],'','Give teaching feedback on her answer: say what she got right, correct anything wrong plainly and kindly, add the one idea that would make the answer complete, and name the principle in a few words. Then ask ONE short follow-up question that goes one step further. If she asks you a question, answer it first.','Rules: plain everyday language, under 130 words. Plain text only, no markdown, no asterisks, no italics, no em dashes. Do not invent statistics or studies.'].join('\n');
+  var thread=[];prior.concat([{who:'you',text:ans}]).forEach(function(m,i){thread.push({role:m.who==='you'?'user':'assistant',content:(i===0?base+'\n\nHer answer: ':'')+m.text})});
+  if(thread[0].role!=='user')thread.unshift({role:'user',content:base});
+  msg.textContent='Reading your answer...';$('tdgo').disabled=true;
+  var live=document.createElement('div');live.className='aibox qb';var ll=document.createElement('span');ll.className='ailab';ll.textContent='Claude';var lt=document.createElement('div');lt.className='aitext';live.appendChild(ll);live.appendChild(lt);
+  sampleP.then(function(s){if(!s){msg.textContent='Claude is not available in this view.';$('tdgo').disabled=false;return}
+    $('tdthread').appendChild(live);return s(thread,{cache:false,onText:function(x){lt.textContent=x.text}}).then(function(res){
+      CH['_all|teach']=CH['_all|teach']||{};CH['_all|teach'][id]=prior.concat([{who:'you',text:ans},{who:'claude',text:String(res.text||'').replace(/\u2014/g,', ')}]).slice(-10);persist('_all');
+      $('tdgo').disabled=false;if(teachId===id){drawTeach();$('tda').focus()}})
+  }).catch(function(e){var c=e&&e.code;$('tdgo').disabled=false;if(live.parentNode)live.parentNode.removeChild(live);msg.textContent=c==='not_granted'?'Claude was not allowed for this page.':c==='rate_limited'?'Claude is busy right now. Try again in a minute.':'That did not work. Try again.'})}
 var TL={0:[['Campaign URL Builder, for UTM links','https://ga-dev-tools.google/campaign-url-builder/'],['PageSpeed Insights','https://pagespeed.web.dev/']],1:[['Google Fonts','https://fonts.google.com/']],5:[['Microsoft Clarity, for heatmaps','https://clarity.microsoft.com/']],6:[['WAVE checker','https://wave.webaim.org/'],['PageSpeed Insights, which runs Lighthouse','https://pagespeed.web.dev/'],['WebAIM Contrast Checker','https://webaim.org/resources/contrastchecker/']]};
 function groups(t,i){return G.filter(function(g){return g.lv===i&&g.not.indexOf(t.id)<0&&(!g.only||g.only.indexOf(t.id)>-1)})}
 function chosen(t,g){var v=getv(t,g.id);return g.type==='checkbox'?(typeof v==='string'?[v]:(v||[])):(v||'')}
@@ -600,7 +666,7 @@ function choices(t,i,only){
   var gs=groups(t,i),h='';if(only)gs=gs.filter(function(g){return g.id===only});if(!gs.length)return '';
   h+='<h3 class="ctm">Choices to make</h3>';
   gs.forEach(function(g){var v=chosen(t,g);
-    h+='<fieldset class="cg"><legend>'+esc(g.label)+'</legend>'+(WHY[g.id]?'<p class="why"><b>How to choose.</b> '+esc(WHY[g.id])+'</p>'+(EV[g.id]?'<p class="ev"><b>How sure is this: '+EV[g.id][0]+'.</b> '+esc(EV[g.id][1])+'</p>':''):'')+'<div class="opts">';
+    h+='<fieldset class="cg"><legend>'+esc(g.label)+'</legend>'+(WHY[g.id]?tbtn(g):'')+'<div class="opts">';
     var exl=((CH['_all|opts']||{})[g.id]||[]).concat((CH[S.biz+'|opts']||{})[g.id]||[]),ex=exl.filter(function(x,k){return exl.indexOf(x)===k}).map(function(x){return [x,esc(x)]});
     g.opts.concat(ex).forEach(function(o){var on=g.type==='checkbox'?v.indexOf(o[0])>-1:v===o[0];
       h+='<label class="ch"><input type="'+g.type+'" name="g_'+g.id+'" data-g="'+g.id+'" value="'+esc(o[0])+'"'+(on?' checked':'')+'><span class="chb">'+real(t,o[1])+'</span></label>'});
@@ -735,7 +801,7 @@ function draw(){
   l[2].forEach(function(n,j){var v=ST[skey(t,S.lvl,n)]|0;h+='<dt>'+esc(n)+'</dt><dd>'+esc(D[n])+'</dd><dd class="how"><b>How it is built:</b> '+esc(H[n])+'</dd><dd class="st"><label for="st'+j+'">Status of '+esc(n)+'</label><select id="st'+j+'" data-n="'+esc(n)+'"><option value="0"'+(v===0?' selected':'')+'>Not started</option><option value="1"'+(v===1?' selected':'')+'>In progress</option><option value="2"'+(v===2?' selected':'')+'>Done</option></select></dd><dd class="ai" data-p="'+esc(n)+'" data-j="'+j+'">'+recHTML(t,S.lvl,n,j)+'</dd>'});
   var parts='<div class="ab"><label for="about">Tell Claude about this page: who it is for and what you offer. It is used for every recommendation.</label><textarea id="about" data-ab="1">'+esc(getv(t,'about')||'')+'</textarea><div class="kv"><label for="hl1">Your headline, or the promise in a few words</label><input type="text" id="hl1" data-kv="headline" autocomplete="off" value="'+esc(getv(t,'headline')||'')+'"><label for="ct1">What your main button says</label><input type="text" id="ct1" data-kv="cta" autocomplete="off" value="'+esc(getv(t,'cta')||'')+'"></div></div><p class="stn">The status on each part is your own checklist. It also goes into the build prompt, so Claude knows what is already done and what still needs building.</p><dl>'+h+'</dl>',ch=choices(t,S.lvl),out='<p class="out"><b>Leave out of this kind of page:</b> '+esc(t.out)+'</p>';
   if(S.mode==='walk'){var wgl=S.wg?G.filter(function(x){return x.id===S.wg})[0].label:l[0];
-    h='<p class="wk">Level '+(S.lvl+1)+': '+esc(l[0])+'</p><h2 tabindex="-1" id="lvh">'+esc(wgl)+'</h2>'+(S.wg?'':'<p>'+esc(l[1])+'</p>')+(S.wg?choices(t,S.lvl,S.wg):'')+qaHTML(t,S.lvl)+(S.wlast?(l[2].length?'<details class="pd"'+(S.wg&&!S.pd?'':' open')+'><summary>Parts at this level, with Claude\'s recommendations ('+l[2].length+')</summary>'+parts+'</details>':'')+tools(S.lvl)+out:'')}
+    h='<p class="wk">Level '+(S.lvl+1)+': '+esc(l[0])+'</p><div class="hrow"><h2 tabindex="-1" id="lvh">'+esc(wgl)+'</h2>'+(S.wg&&WHY[S.wg]?tbtn(G.filter(function(x){return x.id===S.wg})[0]):'')+'</div>'+(S.wg?'':'<p>'+esc(l[1])+'</p>')+(S.wg?choices(t,S.lvl,S.wg):'')+qaHTML(t,S.lvl)+(S.wlast?(l[2].length?'<details class="pd"'+(S.wg&&!S.pd?'':' open')+'><summary>Parts at this level, with Claude\'s recommendations ('+l[2].length+')</summary>'+parts+'</details>':'')+tools(S.lvl)+out:'')}
   else h=head+'<h3>Parts at this level</h3>'+parts+ch+qaHTML(t,S.lvl)+tools(S.lvl)+out;
   $('detail').innerHTML=h;
   counts();
@@ -748,7 +814,7 @@ $('detail').addEventListener('change',function(e){var g=e.target.getAttribute('d
   else if(e.target.type==='checkbox'){setv(t,g,[].map.call($('detail').querySelectorAll('input[data-g="'+g+'"]:checked'),function(x){return x.value}))}
   else setv(t,g,e.target.value);
   counts()});
-$('detail').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button'):null;if(!b)return;var act=b.getAttribute('data-act'),qq=b.getAttribute('data-q'),ao=b.getAttribute('data-addo');
+$('detail').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button'):null;if(!b)return;if(b.getAttribute('data-teach')){openTeach(b.getAttribute('data-teach'));return}var act=b.getAttribute('data-act'),qq=b.getAttribute('data-q'),ao=b.getAttribute('data-addo');
   if(qq){var qv=qq==='pick'?'Which of these options would you pick for this page, and why?':$('qin').value.trim();if(qv)askQ(qv);return}
   if(ao){var ai=$('ao_'+ao),av=ai.value.replace(/[<>]/g,'').trim();if(!av)return;var allb=$('aa_'+ao)&&$('aa_'+ao).checked,ok=(allb?'_all':S.biz)+'|opts';CH[ok]=CH[ok]||{};CH[ok][ao]=(CH[ok][ao]||[]);if(CH[ok][ao].indexOf(av)<0)CH[ok][ao].push(av);if(allb)persist('_all');
     var gg=G.filter(function(x){return x.id===ao})[0],tt2=T[S.type];if(gg.type==='checkbox'){var cv=chosen(tt2,gg).slice();if(cv.indexOf(av)<0)cv.push(av);setv(tt2,ao,cv)}else setv(tt2,ao,av);
@@ -804,6 +870,9 @@ $('ckgo').onclick=function(){var txt=$('cktext').value.trim(),t=T[S.type],key=bk
       CH[key]=CH[key]||{};CH[key].check={text:txt.slice(0,6000),out:String(res.text||'').replace(/\u2014/g,', '),src:(res.sources||[]).slice(0,8).map(function(q){return {url:String(q.url||''),title:String(q.title||'').slice(0,120)}})};persist(key.split('|')[0]);
       msg.textContent='';$('ckgo').disabled=false;if(bk(T[S.type])===key)showCheck()})
   }).catch(function(e){var c=e&&e.code;$('ckgo').disabled=false;msg.textContent=c==='not_granted'?'Claude was not allowed for this page.':c==='rate_limited'?'Claude is busy right now. Try again in a minute.':'That did not work. Try again.'})};
+$('tdx').onclick=function(){var d=$('tdlg');if(d.close)d.close();else d.removeAttribute('open')};
+$('tdgo').onclick=teachSend;
+$('tdreset').onclick=function(){if(CH['_all|teach'])delete CH['_all|teach'][teachId];persist('_all');drawTeach()};
 $('addbiz').onclick=function(){var v=$('newbiz').value.replace(/[<>|]/g,'').trim();if(!v)return;if(BZ.list.indexOf(v)<0)BZ.list.push(v);S.biz=v;$('newbiz').value='';saveBiz();draw()};
 $('mk').onclick=function(){$('pw').hidden=false;$('pbox').value=prompt();$('pbox').focus()};
 $('cp').onclick=function(){var b=$('pbox'),s=$('said');b.value=prompt();var ok=function(){s.textContent='Copied.'},no=function(){b.focus();b.select();s.textContent='Selected. Press Ctrl or Command and C to copy.'};try{navigator.clipboard.writeText(b.value).then(ok,no)}catch(x){no()}};
