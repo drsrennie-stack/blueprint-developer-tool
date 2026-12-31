@@ -310,7 +310,7 @@ body.walk .cg .tbtn{display:none}.cg .tbtn{margin:0 0 10px}
     <label for="tda">Your answer, or a question of your own</label><textarea id="tda"></textarea>
     <button type="button" class="pick go2" id="tdgo">Get feedback</button><button type="button" class="pick" id="tdreset" style="margin-left:8px">Start this one over</button><span id="tdmsg" role="status" aria-live="polite"></span>
   </div></dialog>
-  <div id="walknav"><button type="button" class="pick" id="wback">Back</button><button type="button" class="pick go2" id="wnext">Next</button></div>
+  <div id="walknav"><button type="button" class="pick" id="wback">Back</button><button type="button" class="pick go2" id="wnext">Next</button><button type="button" class="pick" id="whome" style="margin-left:auto">Back to the start</button></div>
 </main>
 
 <script>
@@ -787,7 +787,7 @@ function walk(){
     $('about2').value=getv(T[S.type],'about')||'';$('about2').onchange=function(){setv(T[S.type],'about',this.value.trim())};
   }else if(cur.k==='lvl'){S.lvl=cur.lvl;S.wg=cur.g;S.wlast=cur.last;$('detail').hidden=false}
   else{$('promptsec').hidden=false;$('pw').hidden=false;$('mk').hidden=true}
-  $('wback').hidden=S.step===0;$('wnext').hidden=S.step<2;
+  $('wback').hidden=S.step===0;$('whome').hidden=S.step===0;$('wnext').hidden=S.step<2;
   $('wnext').textContent=S.step===n-1?'Plan another page':S.step===n-2?'Write my build prompt':'Next';
 }
 function go(s){S.step=s;saveBiz();draw();var f=$('wh')||$('lvh');if(S.step===nsteps()-1){$('pbox').value=prompt();f=$('pbox')}if(f&&f.focus)f.focus();try{window.scrollTo(0,0)}catch(e){}}
@@ -845,7 +845,7 @@ $('detail').addEventListener('click',function(e){var b=e.target.closest?e.target
 function theme(th){document.documentElement.setAttribute('data-theme',th);BZ.theme=th;$('tlight').setAttribute('aria-pressed',th==='light');$('tdark').setAttribute('aria-pressed',th==='dark')}
 $('tlight').onclick=function(){theme('light');saveBiz()};$('tdark').onclick=function(){theme('dark');saveBiz()};
 $('mwalk').onclick=function(){S.mode='walk';saveBiz();draw()};$('mall').onclick=function(){S.mode='all';saveBiz();draw()};
-$('wback').onclick=function(){go(S.step-1)};$('wnext').onclick=function(){go(S.step===nsteps()-1?1:S.step+1)};
+$('wback').onclick=function(){go(S.step-1)};$('whome').onclick=function(){go(0)};$('wnext').onclick=function(){go(S.step===nsteps()-1?1:S.step+1)};
 $('detail').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='qin'){e.preventDefault();var qv2=e.target.value.trim();if(qv2)askQ(qv2);return}
   if(e.key==='Enter'&&e.target.id&&e.target.id.indexOf('ao_')===0){e.preventDefault();var ab2=$('detail').querySelector('[data-addo="'+e.target.id.slice(3)+'"]');if(ab2)ab2.click();return}
   if(e.key==='Enter'&&e.target.id&&e.target.id.indexOf('say')===0){e.preventDefault();var dd=e.target.closest('.ai'),v=e.target.value.trim();if(v)ask(dd,v)}});
